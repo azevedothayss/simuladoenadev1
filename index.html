@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado Multidisciplinar — Medicina Veterinária 3º Período</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brown:#5C3D2E;
+  --brown-dark:#3E2A1E;
+  --brown-light:#8B6355;
+  --brown-pale:#F8F0EC;
+  --moss:#4A5E3A;
+  --moss-dark:#334228;
+  --moss-light:#6B7F58;
+  --moss-pale:#EEF2E8;
+  --purple:#6B4E8C;
+  --purple-pale:#F0EBF8;
+  --rose:#A0466E;
+  --rose-pale:#F8EBF1;
+  --offwhite:#FAF8F5;
+  --ink:#1C1C1A;
+  --ink-mid:#4A4845;
+  --ink-muted:#8A8680;
+  --border:#DDD8D2;
+  --border-light:#EDE9E4;
+
+  --c-fisiologia:#B5860D;
+  --c-fisiologia-bg:#FDF6E3;
+  --c-patologia:#8B2020;
+  --c-patologia-bg:#FDF0F0;
+  --c-nutricao:#3A5C2E;
+  --c-nutricao-bg:#EEF5E8;
+  --c-genetica:#6B4E8C;
+  --c-genetica-bg:#F0EBF8;
+  --c-equideo:#7A4A28;
+  --c-equideo-bg:#FAF0E8;
+  --c-saneamento:#2E5A7A;
+  --c-saneamento-bg:#EAF2FA;
+  --c-etica:#2C2C2A;
+  --c-etica-bg:#F2F1EF;
+  --c-saude:#9B3A65;
+  --c-saude-bg:#FAE8F2;
+  --c-enade:#1A3A5C;
+  --c-enade-bg:#E5EDF8;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--offwhite);font-family:'Inter',system-ui,sans-serif;color:var(--ink);min-height:100vh}
+
+/* ── TELA DE BOAS-VINDAS ── */
+#tela-inicio{max-width:680px;margin:0 auto;padding:0 0 3rem}
+#tela-inicio .hero{
+  background:linear-gradient(135deg,var(--brown-dark) 0%,var(--brown) 40%,var(--purple) 75%,var(--rose) 100%);
+  padding:2.8rem 2rem 2.2rem;border-radius:0 0 24px 24px;color:#FAF8F5;position:relative;overflow:hidden
+}
+#tela-inicio .hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;
+  border-radius:50%;background:rgba(255,255,255,0.04)
+}
+#tela-inicio .hero::after{
+  content:'';position:absolute;bottom:-30px;left:20px;width:120px;height:120px;
+  border-radius:50%;background:rgba(255,255,255,0.03)
+}
+.hero-eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(250,248,245,0.55);margin-bottom:0.5rem;font-weight:500}
+.hero-title{font-size:clamp(19px,4vw,26px);font-weight:800;line-height:1.25;margin-bottom:0.35rem;letter-spacing:-0.3px}
+.hero-sub{font-size:13px;color:rgba(250,248,245,0.65);margin-bottom:1.5rem;font-weight:400}
+.hero-credit{font-size:11.5px;color:rgba(250,248,245,0.45);font-style:italic}
+
+.inicio-body{padding:1.6rem 2rem 0}
+
+.boas-vindas-card{
+  background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.5rem 1.6rem;margin-bottom:1.4rem;
+  border-left:4px solid var(--moss)
+}
+.bv-saudacao{font-size:15.5px;line-height:1.7;color:var(--ink-mid);margin-bottom:1rem}
+.bv-saudacao strong{color:var(--ink);font-weight:600}
+.disc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:1rem 0}
+.disc-item{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;
+  border-radius:8px;font-size:12.5px;color:var(--ink-mid);
+  background:var(--offwhite);border:1px solid var(--border-light)
+}
+.disc-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.bv-final{font-size:14.5px;font-weight:600;color:var(--brown);margin-top:1rem;font-style:italic}
+
+.controles-inicio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:1.2rem}
+.btn-iniciar{
+  background:linear-gradient(135deg,var(--brown),var(--purple));
+  color:#fff;border:none;border-radius:12px;padding:13px 32px;
+  font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+  letter-spacing:0.2px;transition:opacity 0.2s;flex-shrink:0
+}
+.btn-iniciar:hover{opacity:0.9}
+.btn-shuffle-inicio{
+  background:#fff;color:var(--moss);border:1.5px solid var(--moss);
+  border-radius:12px;padding:12px 20px;font-size:13.5px;cursor:pointer;
+  font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px;
+  font-weight:500;transition:background 0.15s
+}
+.btn-shuffle-inicio:hover{background:var(--moss-pale)}
+.shuffle-label{font-size:12px;color:var(--ink-muted);align-self:center}
+
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:0.5rem}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:0.8rem 1rem;text-align:center}
+.stat-num{font-size:22px;font-weight:800;color:var(--brown)}
+.stat-lbl{font-size:11px;color:var(--ink-muted);margin-top:2px}
+
+
+/* ── TELA DE SIMULADO ── */
+#tela-simulado{display:none;max-width:680px;margin:0 auto;padding:0 0 3rem}
+
+.sim-header{
+  background:linear-gradient(135deg,var(--brown-dark) 0%,var(--brown) 40%,var(--purple) 75%,var(--rose) 100%);
+  padding:1.2rem 1.6rem 1rem;color:#FAF8F5;position:sticky;top:0;z-index:100
+}
+.sim-header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem}
+.sim-title-small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(250,248,245,0.55);font-weight:500}
+.sim-counter{font-size:13px;font-weight:600;color:rgba(250,248,245,0.9)}
+.progress-bar{height:5px;background:rgba(255,255,255,0.15);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,rgba(255,255,255,0.7),rgba(255,255,255,0.95));border-radius:99px;transition:width 0.4s ease}
+
+.sim-body{padding:1.2rem 1.2rem 0}
+
+/* ── CARD DE QUESTÃO ── */
+.q-card{
+  background:#fff;border:1px solid var(--border);border-radius:16px;
+  margin-bottom:0;overflow:hidden;border-left:5px solid var(--border);
+  animation:fadeIn 0.3s ease
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.q-card.disc-fisiologia{border-left-color:var(--c-fisiologia)}
+.q-card.disc-patologia{border-left-color:var(--c-patologia)}
+.q-card.disc-nutricao{border-left-color:var(--c-nutricao)}
+.q-card.disc-genetica{border-left-color:var(--c-genetica)}
+.q-card.disc-equideo{border-left-color:var(--c-equideo)}
+.q-card.disc-saneamento{border-left-color:var(--c-saneamento)}
+.q-card.disc-etica{border-left-color:var(--c-etica)}
+.q-card.disc-saude{border-left-color:var(--c-saude)}
+.q-card.disc-enade-tag{border-left-color:var(--c-enade)}
+
+.q-header{padding:1rem 1.2rem 0.5rem;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.q-meta{display:flex;flex-direction:column;gap:5px}
+.q-num{font-size:11.5px;color:var(--ink-muted);font-weight:500}
+.disc-badge{
+  display:inline-block;font-size:11px;font-weight:600;
+  padding:3px 10px;border-radius:20px;letter-spacing:0.3px
+}
+.badge-fisiologia{background:var(--c-fisiologia-bg);color:var(--c-fisiologia)}
+.badge-patologia{background:var(--c-patologia-bg);color:var(--c-patologia)}
+.badge-nutricao{background:var(--c-nutricao-bg);color:var(--c-nutricao)}
+.badge-genetica{background:var(--c-genetica-bg);color:var(--c-genetica)}
+.badge-equideo{background:var(--c-equideo-bg);color:var(--c-equideo)}
+.badge-saneamento{background:var(--c-saneamento-bg);color:var(--c-saneamento)}
+.badge-etica{background:var(--c-etica-bg);color:var(--c-etica)}
+.badge-saude{background:var(--c-saude-bg);color:var(--c-saude)}
+.badge-enade{background:var(--c-enade-bg);color:var(--c-enade)}
+
+.enade-origin{
+  font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;
+  background:var(--c-enade-bg);color:var(--c-enade);
+  padding:3px 9px;border-radius:6px;white-space:nowrap;flex-shrink:0
+}
+
+.q-body{padding:0.2rem 1.2rem 0.8rem}
+.q-enunciado{font-size:14.5px;line-height:1.72;color:var(--ink);margin-bottom:0.3rem}
+.q-enunciado p{margin-bottom:0.6rem}
+.q-enunciado p:last-child{margin-bottom:0}
+.assertivas{
+  background:var(--offwhite);border:1px solid var(--border-light);
+  border-radius:8px;padding:0.7rem 0.9rem;margin:0.6rem 0 0.8rem;
+  font-size:13.5px;line-height:1.65;color:var(--ink-mid)
+}
+.assertivas p{margin-bottom:0.3rem}
+.assertivas p:last-child{margin-bottom:0}
+
+.opcoes{display:flex;flex-direction:column;gap:7px;margin-top:0.8rem}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 13px;
+  border:1.5px solid var(--border);border-radius:10px;cursor:pointer;
+  font-size:13.5px;color:var(--ink-mid);line-height:1.55;
+  background:#fff;transition:border-color 0.15s,background 0.15s;
+  text-align:left;width:100%;font-family:'Inter',sans-serif
+}
+.opt:hover:not(:disabled){border-color:var(--brown-light);background:var(--brown-pale)}
+.opt:disabled{cursor:default}
+.opt-letter{
+  font-weight:700;min-width:20px;font-size:13px;
+  color:var(--ink-muted);flex-shrink:0;margin-top:1px
+}
+.opt.correta{border-color:#3A5C2E!important;background:var(--moss-pale)!important}
+.opt.correta .opt-letter{color:var(--moss)}
+.opt.errada{border-color:#8B2020!important;background:var(--c-patologia-bg)!important}
+.opt.errada .opt-letter{color:var(--c-patologia)}
+.opt.selecionada-errada{border-color:#8B2020!important;background:var(--c-patologia-bg)!important}
+
+/* ── JUSTIFICATIVA ── */
+.justificativa{
+  display:none;margin:0 1.2rem 0;padding:0.9rem 1rem;
+  background:var(--moss-pale);border-left:3px solid var(--moss);
+  border-radius:0 10px 10px 0;font-size:13px;line-height:1.65;color:#2A3D20
+}
+.justificativa.visivel{display:block;animation:fadeIn 0.25s ease}
+.just-label{font-weight:700;color:var(--moss);font-size:10.5px;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:5px}
+
+.referencia{
+  display:none;font-size:11px;color:var(--ink-muted);line-height:1.5;
+  padding:0.5rem 1.2rem 0.9rem;font-style:italic
+}
+.referencia.visivel{display:block}
+
+/* ── BOTÃO PRÓXIMA ── */
+.nav-area{
+  display:none;padding:0.8rem 1.2rem 1.2rem;
+  justify-content:flex-end;gap:10px;align-items:center
+}
+.nav-area.visivel{display:flex}
+.btn-proxima{
+  background:linear-gradient(135deg,var(--brown),var(--purple));
+  color:#fff;border:none;border-radius:10px;padding:11px 26px;
+  font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;
+  transition:opacity 0.2s
+}
+.btn-proxima:hover{opacity:0.88}
+.btn-finalizar{
+  background:linear-gradient(135deg,var(--moss-dark),var(--moss));
+  color:#fff;border:none;border-radius:10px;padding:11px 26px;
+  font-size:14px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif
+}
+
+
+/* ── TELA DE RESULTADO ── */
+#tela-resultado{display:none;max-width:680px;margin:0 auto;padding:0 0 3rem}
+.res-header{
+  background:linear-gradient(135deg,var(--brown-dark),var(--brown) 40%,var(--purple) 75%,var(--rose));
+  padding:2rem 2rem 1.8rem;border-radius:0 0 24px 24px;color:#FAF8F5;text-align:center
+}
+.res-titulo{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:rgba(250,248,245,0.55);margin-bottom:0.4rem}
+.res-score-big{font-size:clamp(48px,12vw,72px);font-weight:800;line-height:1;margin-bottom:0.2rem}
+.res-desc{font-size:14px;color:rgba(250,248,245,0.7)}
+
+.res-body{padding:1.4rem 1.4rem 0}
+.res-section-title{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink-muted);font-weight:600;margin-bottom:0.8rem}
+
+.disc-results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.4rem}
+.dr-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:0.9rem 1rem}
+.dr-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.dr-name{font-size:12px;font-weight:600;color:var(--ink-mid);text-transform:uppercase;letter-spacing:0.3px}
+.dr-pct{font-size:15px;font-weight:800;color:var(--ink)}
+.dr-bar{height:5px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:4px}
+.dr-fill{height:100%;border-radius:99px;transition:width 1s ease}
+.dr-detail{font-size:11px;color:var(--ink-muted)}
+
+.btn-refazer{
+  display:block;width:100%;background:linear-gradient(135deg,var(--brown),var(--purple));
+  color:#fff;border:none;border-radius:12px;padding:14px;
+  font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+  margin-top:0.5rem;transition:opacity 0.2s
+}
+.btn-refazer:hover{opacity:0.88}
+
+@media(max-width:500px){
+  #tela-inicio .hero,#tela-inicio .inicio-body,.sim-body,.res-body{padding-left:1rem;padding-right:1rem}
+  .disc-grid{grid-template-columns:1fr}
+  .disc-results-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .controles-inicio{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     TELA DE INÍCIO
+═══════════════════════════════════════════ -->
+<div id="tela-inicio">
+  <div class="hero">
+    <div class="hero-eyebrow">Faminas Muriaé — Medicina Veterinária</div>
+    <div class="hero-title">Simulado Multidisciplinar<br>3º Período — Etapa 2</div>
+    <div class="hero-sub">Estudo preparatório para avaliação presencial</div>
+    <div class="hero-credit">Desenvolvido pela aluna: Thais Azevedo</div>
+  </div>
+
+  <div class="inicio-body">
+    <div class="boas-vindas-card">
+      <div class="bv-saudacao">
+        <p>Olá! Este simulado foi preparado especialmente para te ajudar a se preparar para o <strong>simulado multidisciplinar presencial</strong> da Faminas.</p>
+        <p style="margin-top:0.6rem">Ele contém questões das seguintes disciplinas do 3º período:</p>
+      </div>
+      <div class="disc-grid">
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-fisiologia)"></span>Fisiologia Veterinária II</div>
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-patologia)"></span>Bases da Patologia</div>
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-nutricao)"></span>Nutrição Animal</div>
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-genetica)"></span>Genética e Melhoramento</div>
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-equideo)"></span>Equideocultura</div>
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-saneamento)"></span>Saneamento Ambiental</div>
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-etica)"></span>Aspectos Éticos e Legais</div>
+        <div class="disc-item"><span class="disc-dot" style="background:var(--c-saude)"></span>Saúde, Pessoas e Sociedade</div>
+      </div>
+      <div class="bv-saudacao" style="margin-top:0.8rem">
+        <p>O simulado também inclui <strong>questões retiradas diretamente das provas do ENADE</strong> (2013, 2016, 2019 e 2023), para que você se familiarize com o estilo e o nível de cobrança do exame.</p>
+        <p style="margin-top:0.6rem">Leia cada enunciado com atenção, responda e confira a justificativa antes de avançar. Boa sorte!</p>
+      </div>
+      <div class="bv-final">Bons estudos, Thais.</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num" id="total-qs">76</div><div class="stat-lbl">questões</div></div>
+      <div class="stat-card"><div class="stat-num">8</div><div class="stat-lbl">disciplinas</div></div>
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-lbl">edições ENADE</div></div>
+    </div>
+
+    <div class="controles-inicio" style="margin-top:1.2rem">
+      <button class="btn-iniciar" onclick="iniciarSimulado()">Iniciar simulado</button>
+      <button class="btn-shuffle-inicio" onclick="toggleShuffle()">
+        <span id="shuffle-icon">⇄</span> <span id="shuffle-text">Embaralhar questões</span>
+      </button>
+      <span class="shuffle-label" id="shuffle-status"></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TELA DE SIMULADO
+═══════════════════════════════════════════ -->
+<div id="tela-simulado">
+  <div class="sim-header">
+    <div class="sim-header-top">
+      <div class="sim-title-small">3º Período — Medicina Veterinária</div>
+      <div class="sim-counter" id="contador">Questão 1 de 76</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="barra-progresso" style="width:1%"></div></div>
+  </div>
+  <div class="sim-body">
+    <div id="area-questao"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     TELA DE RESULTADO
+═══════════════════════════════════════════ -->
+<div id="tela-resultado">
+  <div class="res-header">
+    <div class="res-titulo">Resultado final</div>
+    <div class="res-score-big" id="res-pct">—</div>
+    <div class="res-desc" id="res-desc">— de — questões corretas</div>
+  </div>
+  <div class="res-body">
+    <div class="res-section-title" style="margin-bottom:1rem">Desempenho por disciplina</div>
+    <div class="disc-results-grid" id="disc-results"></div>
+    <button class="btn-refazer" onclick="reiniciar()">Refazer simulado</button>
+  </div>
+</div>
+
+
+<script>
+// ════════════════════════════════════════════
+//  BANCO DE QUESTÕES
+// ════════════════════════════════════════════
+const QUESTOES = [
+
+// ── FISIOLOGIA VETERINÁRIA II (12 questões) ──
+
+{id:'F01',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>O sistema endócrino regula diversas funções vitais por meio de hormônios liberados por glândulas específicas. Em relação ao eixo hipotálamo-hipófise-adrenal (HHA) e sua resposta ao estresse, avalie as seguintes afirmações:</p>`,
+assertivas:`<p>I. O hormônio liberador de corticotropina (CRH) é secretado pelo hipotálamo e estimula a adeno-hipófise a liberar ACTH.</p>
+<p>II. O ACTH estimula o córtex adrenal a produzir cortisol, que, por retroalimentação negativa, inibe a liberação de CRH e ACTH.</p>
+<p>III. Em situações de estresse crônico, os níveis elevados de cortisol promovem anabolismo proteico e imunossupressão simultâneos.</p>
+<p>IV. A zona glomerulosa do córtex adrenal é responsável pela síntese de glicocorticoides, enquanto a zona fasciculada produz mineralocorticoides.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','I, II e IV, apenas.','I, II, III e IV.'],
+correta:0,
+justificativa:'O CRH estimula o ACTH, que por sua vez estimula o cortisol — com retroalimentação negativa adequada (I e II corretas). O cortisol em excesso causa catabolismo proteico (não anabolismo), tornando a afirmação III incorreta. A zona fasciculada produz glicocorticoides e a zona glomerulosa produz mineralocorticoides — inversão na afirmação IV. Portanto, apenas I e II estão corretas.',
+ref:'HALL, J. E. Guyton e Hall — Tratado de Fisiologia Médica. 14. ed. Rio de Janeiro: Elsevier, 2021. Cap. 78.'},
+
+{id:'F02',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>Uma vaca leiteira da raça Holandesa, no 3.º dia pós-parto, é encontrada em decúbito lateral, incapaz de se levantar, com tremores musculares, hipotermia e extremidades frias. A produção de leite era de 45 litros/dia antes do parto. Com base no quadro clínico descrito, avalie as afirmações:</p>`,
+assertivas:`<p>I. A hipocalcemia puerperal estimula a liberação de paratormônio (PTH) pelas paratireoides, aumentando a reabsorção óssea e a reabsorção tubular renal de cálcio.</p>
+<p>II. A calcitonina promove hipercalcemia ao estimular a reabsorção óssea, sendo antagonista do PTH.</p>
+<p>III. A suplementação com cálcio por via intravenosa é a conduta de eleição nos casos graves de hipocalcemia puerperal.</p>
+<p>IV. Vacas de alta produção têm maior risco de hipocalcemia pelo aumento da demanda de cálcio para a síntese do colostro e do leite.</p>`,
+opcoes:['I e II, apenas.','II e III, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'O PTH é estimulado pela hipocalcemia e promove reabsorção óssea e renal de Ca²⁺ (I correta). A calcitonina, ao contrário, reduz o cálcio sérico — a afirmação II está invertida (II incorreta). A infusão de cálcio IV é a terapia de eleição (III correta). Vacas de alta produção têm maior demanda de cálcio pela lactação, predispondo à hipocalcemia (IV correta).',
+ref:'RADOSTITS, O. M. et al. Clínica Veterinária. 10. ed. Rio de Janeiro: Guanabara Koogan, 2010. Cap. 17.'},
+
+{id:'F03',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>A glândula tireoide regula o metabolismo basal por meio da secreção de hormônios tireoidianos. Sobre a fisiologia do eixo hipotálamo-hipófise-tireoide (HHT) e a regulação do cálcio, assinale a opção correta:</p>`,
+opcoes:[
+'O TSH estimula a tireoide a liberar T3 e T4, que por retroalimentação positiva aumentam ainda mais a liberação de TSH.',
+'A calcitonina, produzida pelas células parafoliculares da tireoide, reduz a calcemia ao inibir a reabsorção óssea e aumentar a excreção renal de cálcio.',
+'Em hipotiroidismo severo, o metabolismo basal aumenta em decorrência da ausência de T3 e T4, como mecanismo compensatório.',
+'A glândula tireoide é responsável pela síntese tanto de hormônios tireoidianos quanto de paratormônio (PTH).'],
+correta:1,
+justificativa:'A calcitonina é produzida pelas células parafoliculares (células C) da tireoide e atua reduzindo os níveis séricos de cálcio ao inibir os osteoclastos (reabsorção óssea) e aumentar a excreção renal de cálcio. O PTH é produzido pelas paratireoides, não pela tireoide. O eixo HHT tem retroalimentação negativa (não positiva). No hipotiroidismo, o metabolismo basal diminui.',
+ref:'SJAASTAD, O. V.; HOVE, K.; SAND, O. Fisiologia dos Animais Domésticos. 2. ed. São Paulo: Guanabara Koogan, 2010. Cap. 12.'},
+
+{id:'F04',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>A neurofisiologia estuda os mecanismos de funcionamento do sistema nervoso. Em relação ao potencial de ação e à transmissão sináptica nos animais domésticos, avalie as assertivas a seguir e a relação proposta entre elas:</p>
+<p><strong>I.</strong> O potencial de ação é gerado por influxo rápido de Na⁺ através de canais voltagem-dependentes, seguido de efluxo de K⁺ que promove a repolarização da membrana.</p>
+<p><strong>PORQUE</strong></p>
+<p><strong>II.</strong> O período refratário absoluto ocorre durante a fase de repolarização, quando os canais de Na⁺ estão em estado inativo e a membrana não responde a nenhum estímulo.</p>`,
+opcoes:[
+'As assertivas I e II são verdadeiras, e a II é uma justificativa correta da I.',
+'As assertivas I e II são verdadeiras, mas a II não é uma justificativa correta da I.',
+'A assertiva I é verdadeira e a II é falsa.',
+'A assertiva I é falsa e a II é verdadeira.'],
+correta:1,
+justificativa:'Ambas as afirmações são verdadeiras: o potencial de ação segue exatamente a sequência descrita (despolarização por Na⁺, repolarização por K⁺) e o período refratário absoluto coincide com a inativação dos canais de Na⁺. Contudo, a assertiva II não explica a assertiva I — ela descreve um fenômeno subsequente e independente (o período refratário), não a causa do potencial de ação em si.',
+ref:'HALL, J. E. Guyton e Hall — Tratado de Fisiologia Médica. 14. ed. Rio de Janeiro: Elsevier, 2021. Cap. 5.'},
+
+{id:'F05',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>O pâncreas endócrino, por meio das ilhotas de Langerhans, exerce papel fundamental na regulação da glicemia. Sobre a fisiologia pancreática e o diabetes mellitus em animais domésticos, avalie as afirmações:</p>`,
+assertivas:`<p>I. As células beta das ilhotas de Langerhans secretam insulina em resposta ao aumento da glicemia, promovendo captação de glicose pelos tecidos periféricos.</p>
+<p>II. O glucagon, secretado pelas células alfa, é antagonista da insulina e estimula a glicogenólise e a gliconeogênese hepática.</p>
+<p>III. No diabetes mellitus tipo I canino, há destruição autoimune das células beta, levando à deficiência absoluta de insulina e consequente hiperglicemia.</p>
+<p>IV. A polidipsia e a poliúria no animal diabético resultam diretamente da hipoglicemia, que estimula centros hipotalâmicos da sede.</p>`,
+opcoes:['I e IV, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e III estão corretas: a insulina é liberada pelas células beta em resposta à hiperglicemia; o glucagon antagoniza a insulina; e o DM tipo I em cães tem destruição autoimune de células beta. A afirmação IV está incorreta: a polidipsia e a poliúria resultam da HIPER (não hipo) glicemia, que causa glicosúria e diurese osmótica, gerando perda hídrica e consequente sede.',
+ref:'ETTINGER, S. J.; FELDMAN, E. C. Textbook of Veterinary Internal Medicine. 8. ed. St. Louis: Elsevier, 2017. Cap. 52.'},
+
+{id:'F06',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>A neurohipófise (lobo posterior da hipófise) armazena e libera hormônios produzidos no hipotálamo. Sobre a fisiologia do sistema nervoso autônomo e dos hormônios neurohipofisários, assinale a opção correta:</p>`,
+opcoes:[
+'A ocitocina é produzida na adenohipófise e atua exclusivamente na contração uterina durante o parto.',
+'O hormônio antidiurético (ADH) é produzido nos núcleos supraóptico e paraventricular do hipotálamo, transportado pelos axônios e liberado na neurohipófise em resposta à hipernatremia ou à hipovolemia.',
+'O sistema nervoso parassimpático utiliza adrenalina como neurotransmissor pós-ganglionar, promovendo taquicardia e vasoconstrição.',
+'A ocitocina e o ADH são sintetizados pela adeno-hipófise e liberados em resposta a estímulos osmóticos.'],
+correta:1,
+justificativa:'O ADH (vasopressina) é sintetizado nos núcleos supraóptico e paraventricular do hipotálamo, transportado pelos axônios até a neurohipófise, onde é armazenado e liberado. Seus principais estímulos são a osmolalidade plasmática elevada (hipernatremia) e a hipovolemia. A ocitocina também é produzida no hipotálamo, não na adenohipófise. O SN parassimpático usa acetilcolina como neurotransmissor pós-ganglionar.',
+ref:'SJAASTAD, O. V.; HOVE, K.; SAND, O. Fisiologia dos Animais Domésticos. 2. ed. São Paulo: Guanabara Koogan, 2010. Cap. 11.'},
+
+{id:'F07',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>O sistema somatossensorial é responsável pela percepção de estímulos como temperatura, pressão, dor e propriocepção. Sobre a organização funcional do sistema nervoso somático e autônomo, avalie as afirmações:</p>`,
+assertivas:`<p>I. Os receptores de Meissner e os corpúsculos de Pacini são mecanorreceptores de adaptação rápida, presentes na pele glabra, responsáveis pela percepção de toque leve e vibração, respectivamente.</p>
+<p>II. O reflexo miotático (de estiramento) é mediado por neurônios fusimotores que ativam os fusos musculares, gerando contração do músculo estirado por via monossináptica.</p>
+<p>III. O sistema nervoso autônomo simpático, ao ser ativado, promove broncodilatação, aumento da frequência cardíaca e vasoconstrição periférica, preparando o organismo para a resposta de "luta ou fuga".</p>
+<p>IV. A dor nociceptiva é mediada exclusivamente por fibras C amielínicas, responsáveis pela dor aguda e bem localizada.</p>`,
+opcoes:['I e III, apenas.','II e IV, apenas.','I, II e III, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I: Meissner (toque leve/adaptação rápida) e Pacini (vibração/adaptação rápida) — correto. II: O reflexo miotático é monossináptico, mediado por fibras Ia dos fusos — correto. III: O simpático prepara para "luta ou fuga" com broncodilatação, taquicardia e vasoconstrição — correto. IV: A dor aguda e bem localizada é mediada por fibras Aδ (mielínicas), não por fibras C (que medeiam dor crônica e difusa). Portanto, IV está incorreta.',
+ref:'HALL, J. E. Guyton e Hall — Tratado de Fisiologia Médica. 14. ed. Rio de Janeiro: Elsevier, 2021. Cap. 48–49.'},
+
+{id:'F08',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>A fisiologia do exercício analisa as adaptações cardiorrespiratórias e metabólicas durante o esforço físico em animais. Em cavalos de esporte, é fundamental compreender as respostas fisiológicas ao exercício intenso. Sobre esse tema, assinale a opção correta:</p>`,
+opcoes:[
+'Durante o exercício de alta intensidade, o metabolismo aeróbico é a principal via energética utilizada pelos músculos esqueléticos, não sendo necessária a via anaeróbica.',
+'O aumento do volume sistólico e da frequência cardíaca durante o exercício resulta em elevação do débito cardíaco, sendo esse o principal mecanismo de aumento do aporte de O₂ aos tecidos.',
+'A acidose metabólica que ocorre durante o exercício intenso resulta do acúmulo de CO₂ expirado e não da produção de ácido láctico.',
+'Em equinos de alto desempenho, a capacidade vital pulmonar é o principal limitante do desempenho aeróbico, sendo mais importante do que o débito cardíaco máximo.'],
+correta:1,
+justificativa:'Durante o exercício, o débito cardíaco (DC = VS × FC) aumenta por elevação tanto do volume sistólico quanto da frequência cardíaca — é o principal mecanismo de aumento do aporte de O₂. No exercício intenso, a via anaeróbica (lática) é fundamental para suprir a demanda energética quando o O₂ é insuficiente. A acidose metabólica resulta da produção e acúmulo de lactato (H⁺), não do CO₂. Em equinos de elite, o débito cardíaco máximo é o principal limitante do desempenho aeróbico.',
+ref:'SJAASTAD, O. V.; HOVE, K.; SAND, O. Fisiologia dos Animais Domésticos. 2. ed. São Paulo: Guanabara Koogan, 2010. Cap. 7.'},
+
+{id:'F09',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>A regulação da glândula pineal e a síntese de melatonina têm papel central no controle dos ritmos circadianos e na reprodução sazonal de animais domésticos. Avalie as afirmações a seguir:</p>`,
+assertivas:`<p>I. A melatonina é sintetizada na glândula pineal a partir do triptofano, com produção aumentada durante o período de escuridão e reduzida pela exposição à luz.</p>
+<p>II. Em espécies de fotoperíodo positivo (como éguas), o aumento do fotoperíodo primaveril estimula a atividade reprodutiva por reduzir os níveis séricos de melatonina.</p>
+<p>III. Em espécies de fotoperíodo negativo (como ovelhas), os dias curtos — com noites longas e alta secreção de melatonina — inibem a atividade reprodutiva.</p>
+<p>IV. A glândula pineal recebe informações luminosas por via indireta, através da retina, do núcleo supraquiasmático do hipotálamo e do gânglio cervical superior.</p>`,
+opcoes:['I e II, apenas.','I, II e IV, apenas.','II e III, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e IV são corretas. A melatonina tem síntese noturna (I); éguas são fotoperíodo positivo — dias longos estimulam reprodução por reduzir melatonina (II); o circuito de informação luminosa retina→NSQ→gânglio cervical superior→pineal está correto (IV). A afirmação III está incorreta: em espécies de fotoperíodo negativo como ovelhas, são os dias CURTOS (alta melatonina) que ESTIMULAM (não inibem) a atividade reprodutiva.',
+ref:'HAFEZ, B.; HAFEZ, E. S. E. Reprodução Animal. 7. ed. São Paulo: Manole, 2004. Cap. 3.'},
+
+{id:'F10',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>A fisiologia renal é fundamental para a homeostase do organismo. Sobre os mecanismos de regulação da pressão arterial e do equilíbrio ácido-base pelo rim, avalie as afirmações:</p>`,
+assertivas:`<p>I. O sistema renina-angiotensina-aldosterona (RAAS) é ativado pela hipotensão, levando à produção de angiotensina II, que promove vasoconstrição e estimula a secreção de aldosterona.</p>
+<p>II. A aldosterona aumenta a reabsorção de Na⁺ e a excreção de K⁺ no túbulo contorcido distal e ducto coletor, contribuindo para o aumento da volemia.</p>
+<p>III. Na acidose metabólica, o rim aumenta a excreção de H⁺ sob a forma de NH₄⁺ e de ácidos titulávéis, além de aumentar a reabsorção de HCO₃⁻.</p>
+<p>IV. O clearance de creatinina é utilizado clinicamente como estimativa da taxa de filtração glomerular (TFG) em pequenos animais.</p>`,
+opcoes:['I e II, apenas.','I, III e IV, apenas.','I, II e III, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas. O RAAS é ativado pela hipoperfusão renal (queda de pressão), gerando angiotensina II e aldosterona (I e II). Na acidose, o rim compensa excretando H⁺ como NH₄⁺ e ácidos tituláveis e aumentando a reabsorção de bicarbonato (III). O clearance de creatinina é o método clínico mais utilizado para estimar a TFG (IV).',
+ref:'DIBARTOLA, S. P. Fluid, Electrolyte, and Acid-Base Disorders in Small Animal Practice. 4. ed. St. Louis: Elsevier, 2012.'},
+
+{id:'F11',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>A fisiologia endócrina compreende o funcionamento das glândulas e seus hormônios. Em um estudo com bovinos, observou-se que animais mantidos em fotoperíodo longo apresentaram maior produção leiteira. Sobre a relação entre fotoperíodo e eixo endócrino que explica esse achado, assinale a opção correta:</p>`,
+opcoes:[
+'O fotoperíodo longo aumenta a secreção de melatonina, que estimula diretamente as células mamárias a produzir mais leite.',
+'O fotoperíodo longo reduz a secreção de melatonina, o que aumenta a secreção de IGF-1 (fator de crescimento semelhante à insulina) e prolactina, hormônios que estimulam a galactopoiese.',
+'O fotoperíodo longo aumenta a secreção de cortisol, que é o principal hormônio galactopoiético em bovinos.',
+'O fotoperíodo longo atua diretamente sobre as células da adrenal, aumentando a secreção de adrenalina e estimulando a produção leiteira.'],
+correta:1,
+justificativa:'Dias longos reduzem a secreção de melatonina pela pineal. A redução da melatonina está associada ao aumento de IGF-1 e prolactina, hormônios galactopoiéticos importantes em bovinos leiteiros. Esse é o mecanismo pelo qual a manipulação artificial do fotoperíodo é utilizada em rebanhos leiteiros para aumentar a produção.',
+ref:'SJAASTAD, O. V.; HOVE, K.; SAND, O. Fisiologia dos Animais Domésticos. 2. ed. São Paulo: Guanabara Koogan, 2010. Cap. 12. | ENADE 2016, Q16 (adaptada).'},
+
+{id:'F12',disc:'fisiologia',badge:'Fisiologia Veterinária II',
+enunciado:`<p>Em um experimento com suínos, observou-se que os animais expostos a temperaturas ambientais de 32 °C apresentaram aumento do consumo de água, redução do consumo de ração, diminuição do ganho de peso e elevação dos níveis séricos de cortisol. Sobre os mecanismos fisiológicos envolvidos no estresse térmico de suínos, avalie as afirmações:</p>`,
+assertivas:`<p>I. Para manter a temperatura corporal em ambiente quente, os suínos dependem principalmente da sudorese intensa, pois possuem grande número de glândulas sudoríparas funcionais.</p>
+<p>II. A elevação do cortisol no estresse térmico é mediada pelo eixo hipotálamo-hipófise-adrenal e resulta em catabolismo proteico e imunossupressão relativa.</p>
+<p>III. A redução do consumo alimentar em suínos expostos ao calor é um mecanismo adaptativo para diminuir a produção de calor endógeno originado do metabolismo dos nutrientes.</p>
+<p>IV. Para avaliar o estresse em suínos, podem-se mensurar parâmetros biológicos como cortisol sérico e enzimas musculares, além de observar comportamentos indicativos de desconforto.</p>`,
+opcoes:['II e III, apenas.','I e IV, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I está incorreta: suínos possuem poucas glândulas sudoríparas funcionais e dependem principalmente da respiração ofegante (polipneia) e do contato com superfícies frias para perda de calor. II, III e IV estão corretas: o cortisol é liberado pelo eixo HHA (II); a redução do consumo alimentar diminui o calor metabólico gerado pela digestão e metabolismo (III); e parâmetros biológicos e comportamentais são usados para avaliar estresse (IV). Questão baseada no ENADE 2019, Q11.',
+ref:'EMBRAPA Suínos e Aves. Estresse térmico em suínos. Boletim Técnico, 2019. | ENADE 2019, Q11 (adaptada).'},
+
+// ── BASES DA PATOLOGIA (8 questões) ──
+
+{id:'P01',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>Durante a necropsia de um bovino adulto encontrado morto a campo, o médico veterinário observa no fígado uma área de coloração amarelada, aspecto seco, consistência firme e contorno celular preservado à histologia, com halo inflamatório discreto na periferia. Não há odor de putrefação. Com base nos achados, identifique o tipo de morte celular e suas características principais:</p>`,
+opcoes:[
+'Apoptose — morte celular programada, sem reação inflamatória, com fragmentação de DNA em nucleossomas.',
+'Necrose de coagulação — preservação da arquitetura tecidual, desnaturação proteica e reação inflamatória periférica.',
+'Necrose de liquefação — formação de cavidade com material amolecido, típica de tecidos com alto teor lipídico.',
+'Necrose caseosa — aspecto queijoso e odoroso, frequentemente associada a infecções por Mycobacterium spp.'],
+correta:1,
+justificativa:'A necrose de coagulação é o tipo mais comum em órgãos parenquimatosos como fígado, rim e coração. Caracteriza-se pela preservação da arquitetura tecidual (contorno celular visível à histologia), desnaturação proteica intensa, coloração amarelada/esbranquiçada e halo inflamatório periférico. A apoptose não gera reação inflamatória. A necrose de liquefação é típica do SNC. A caseosa tem aspecto queijoso.',
+ref:'KUMAR, V.; ABBAS, A. K.; ASTER, J. C. Robbins & Cotran — Patologia: Bases Patológicas das Doenças. 9. ed. Rio de Janeiro: Elsevier, 2016. Cap. 1.'},
+
+{id:'P02',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>A inflamação aguda é uma resposta estereotipada do organismo a agentes lesivos. Sobre os eventos celulares e moleculares da inflamação aguda, avalie as afirmações:</p>`,
+assertivas:`<p>I. A vasodilatação e o aumento da permeabilidade vascular são os primeiros eventos vasculares da inflamação, mediados principalmente por histamina e prostaglandinas.</p>
+<p>II. O extravasamento leucocitário segue a sequência: marginação, rolamento (mediado por selectinas), adesão firme (mediada por integrinas) e transmigração.</p>
+<p>III. Os macrófagos são as primeiras células a chegar ao foco inflamatório, sendo substituídos pelos neutrófilos após 24–48 horas.</p>
+<p>IV. A fagocitose é potencializada pela opsonização, processo em que anticorpos (IgG) e complemento (C3b) recobrem o agente para facilitar o reconhecimento pelos fagócitos.</p>`,
+opcoes:['I e III, apenas.','II e IV, apenas.','I, II e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I, II e IV estão corretas: vasodilatação e aumento da permeabilidade são mediados por histamina e prostaglandinas; o extravasamento leucocitário segue a sequência clássica descrita; e a opsonização por IgG e C3b potencializa a fagocitose. A afirmação III está incorreta: os NEUTRÓFILOS são as primeiras células a chegar (em horas), sendo substituídos pelos monócitos/macrófagos após 24–48 horas.',
+ref:'KUMAR, V.; ABBAS, A. K.; ASTER, J. C. Robbins & Cotran — Patologia. 9. ed. Rio de Janeiro: Elsevier, 2016. Cap. 3.'},
+
+{id:'P03',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>As neoplasias representam proliferações celulares descontroladas e são classificadas como benignas ou malignas. Sobre os critérios morfológicos e biológicos que distinguem neoplasias benignas de malignas, assinale a opção correta:</p>`,
+opcoes:[
+'Neoplasias benignas sempre apresentam mitoses atípicas e pleomorfismo celular intenso, enquanto as malignas são bem diferenciadas e encapsuladas.',
+'O critério absoluto para malignidade é o tamanho do tumor: neoplasias com mais de 5 cm são sempre consideradas malignas independentemente de outros critérios.',
+'As neoplasias malignas caracterizam-se por anaplasia, mitoses atípicas, invasão local e capacidade de metástase, enquanto as benignas são expansivas, encapsuladas e raramente recidivam.',
+'A vascularização intratumoral (angiogênese) é exclusiva das neoplasias benignas, sendo ausente nas malignas.'],
+correta:2,
+justificativa:'As neoplasias malignas são caracterizadas por anaplasia (perda de diferenciação), pleomorfismo, mitoses atípicas, invasão local de tecidos adjacentes e capacidade de metastizar. As neoplasias benignas crescem de forma expansiva, geralmente são encapsuladas, não invadem tecidos adjacentes e raramente recidivam. O tamanho isolado não é critério de malignidade.',
+ref:'KUMAR, V.; ABBAS, A. K.; ASTER, J. C. Robbins & Cotran — Patologia. 9. ed. Rio de Janeiro: Elsevier, 2016. Cap. 7.'},
+
+{id:'P04',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>A apoptose é uma forma de morte celular programada e fisiologicamente regulada. Sobre os mecanismos moleculares da apoptose, avalie as assertivas e a relação proposta:</p>
+<p><strong>I.</strong> A via intrínseca da apoptose é ativada por danos ao DNA e depende da liberação de citocromo c pelas mitocôndrias, formando o apoptossomo e ativando caspases executoras.</p>
+<p><strong>PORQUE</strong></p>
+<p><strong>II.</strong> As proteínas antiapoptóticas da família Bcl-2 promovem a permeabilização da membrana mitocondrial externa, facilitando a liberação de citocromo c.`,
+opcoes:[
+'As assertivas I e II são verdadeiras, e a II é uma justificativa correta da I.',
+'As assertivas I e II são verdadeiras, mas a II não é uma justificativa correta da I.',
+'A assertiva I é verdadeira e a assertiva II é falsa.',
+'A assertiva I é falsa e a assertiva II é verdadeira.'],
+correta:2,
+justificativa:'A assertiva I está correta: a via intrínseca da apoptose envolve liberação de citocromo c pelas mitocôndrias, formação do apoptossomo e ativação de caspases. A assertiva II está INCORRETA: as proteínas da família Bcl-2 são ANTIAPOPTÓTICAS justamente porque IMPEDEM (não promovem) a permeabilização da membrana mitocondrial. São as proteínas pró-apoptóticas (como Bax e Bak) que promovem essa permeabilização.',
+ref:'KUMAR, V.; ABBAS, A. K.; ASTER, J. C. Robbins & Cotran — Patologia. 9. ed. Rio de Janeiro: Elsevier, 2016. Cap. 1.'},
+
+{id:'P05',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>A hemostasia envolve mecanismos vasculares, plaquetários e de coagulação. Um cão da raça Dobermann é trazido à clínica com histórico de sangramento prolongado após trauma mínimo. Os exames laboratoriais revelam tempo de protrombina (TP) normal e tempo de tromboplastina parcial ativada (TTPA) prolongado. Sobre o mecanismo de coagulação envolvido, assinale a opção correta:</p>`,
+opcoes:[
+'O achado sugere deficiência na via extrínseca da coagulação, pois o TP avalia os fatores VII, X, V, II e I.',
+'O achado é compatível com deficiência na via intrínseca, sendo a Doença de von Willebrand tipo I a causa mais provável nessa raça.',
+'O TTPA prolongado com TP normal indica deficiência em fatores da via intrínseca (VIII, IX, XI, XII) ou na fase de contato, e a hemofilia A (deficiência de fator VIII) é comum em Dobermanns.',
+'O TP prolongado com TTPA normal indicaria deficiência de fator VIII, que é avaliado exclusivamente pela via extrínseca.'],
+correta:2,
+justificativa:'O TTPA avalia a via intrínseca (fatores XII, XI, IX, VIII, X, V, II, I). O TP avalia a via extrínseca (fator VII + via comum). TTPA prolongado com TP normal indica deficiência na via intrínseca. Em Dobermanns, a Doença de von Willebrand é a coagulopatia hereditária mais comum, mas hemofilia A (def. fator VIII) também ocorre. A opção C descreve corretamente o mecanismo e a possibilidade diagnóstica.',
+ref:'THRALL, M. A. et al. Hematologia e Bioquímica Clínica Veterinária. 2. ed. São Paulo: Roca, 2015. Cap. 5.'},
+
+{id:'P06',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>O reparo tecidual pode ocorrer por regeneração ou por formação de tecido cicatricial (fibrose). Sobre os mecanismos e fatores que determinam o tipo de reparo após lesão tecidual, avalie as afirmações:</p>`,
+assertivas:`<p>I. O reparo por regeneração é possível somente em células lábeis (como epitélio intestinal e células hematopoiéticas), que se dividem continuamente ao longo da vida.</p>
+<p>II. As células estáveis (como hepatócitos e células tubulares renais) têm capacidade regenerativa, mas estão em fase G0 e precisam de estímulo para proliferar.</p>
+<p>III. As células permanentes (como neurônios maduros e cardiomiócitos) têm capacidade regenerativa limitada e, após lesão grave, são substituídas por tecido fibroso (cicatriz).</p>
+<p>IV. O TGF-β (fator de crescimento transformador beta) é o principal mediador da fibrose, estimulando a síntese de colágeno pelos fibroblastos.</p>`,
+opcoes:['I e II, apenas.','II e III, apenas.','I, II e III, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas. As células lábeis se dividem continuamente (I); as células estáveis têm capacidade regenerativa mas necessitam de estímulo (II); as células permanentes têm capacidade regenerativa muito limitada e tendem a cicatrizar (III); e o TGF-β é o principal mediador da fibrose (IV).',
+ref:'KUMAR, V.; ABBAS, A. K.; ASTER, J. C. Robbins & Cotran — Patologia. 9. ed. Rio de Janeiro: Elsevier, 2016. Cap. 2.'},
+
+{id:'P07',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>A degeneração celular representa lesão sublethal e pode ser reversível. Durante exame histopatológico de um fígado de cão com diabetes mellitus não controlada, observam-se hepatócitos com vacúolos claros grandes no citoplasma, que se coram negativamente para glicogênio e positivamente para lipídios (Sudan III). Qual é o diagnóstico e o mecanismo fisiopatológico mais provável?</p>`,
+opcoes:[
+'Tumefação celular — acúmulo de água por falência da bomba Na⁺/K⁺-ATPase, por hipóxia celular.',
+'Degeneração hidrópica — influxo de sódio e água pela membrana plasmática lesada, com balonização celular.',
+'Esteatose hepática (lipidose) — acúmulo de triglicerídeos nos hepatócitos por desequilíbrio entre lipólise, síntese lipídica e exportação de VLDL, comum no diabetes mellitus descompensado.',
+'Deposição de glicogênio — acúmulo de glicogênio nos hepatócitos pela hiperinsulinemia.'],
+correta:2,
+justificativa:'Os vacúolos corados positivamente para lipídios (Sudan III) e negativamente para glicogênio confirmam esteatose hepática (lipidose). No diabetes mellitus, há mobilização excessiva de ácidos graxos do tecido adiposo, aumento da lipólise e redução da exportação de VLDL pelo fígado, levando ao acúmulo de triglicerídeos nos hepatócitos. A tumefação e a degeneração hidrópica envolvem acúmulo de água, não de lipídios.',
+ref:'ZACHARY, J. F. Pathologic Basis of Veterinary Disease. 6. ed. St. Louis: Elsevier, 2017. Cap. 1.'},
+
+{id:'P08',disc:'patologia',badge:'Bases da Patologia',
+enunciado:`<p>Os processos patológicos do sistema nervoso central têm características particulares em razão da organização celular e da barreira hematoencefálica. Sobre as lesões do SNC em animais domésticos, avalie as afirmações:</p>`,
+assertivas:`<p>I. A necrose de liquefação é o tipo predominante no SNC em decorrência do alto teor de lipídios e da presença de células com atividade fosfolipásica intensa.</p>
+<p>II. A gliose (proliferação de astrócitos) é a resposta cicatricial característica do SNC, em substituição à fibrose colagenosa observada em outros tecidos.</p>
+<p>III. A encefalite é definida como a inflamação do parênquima encefálico e pode ser causada por agentes virais, bacterianos, parasitários ou autoimunes.</p>
+<p>IV. Os neurônios maduros são células permanentes, com capacidade regenerativa plena, e após lesão axonal promovem regeneração completa do tecido nervoso central.</p>`,
+opcoes:['I e IV, apenas.','II e III, apenas.','I, II e III, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I, II e III estão corretas: a necrose de liquefação predomina no SNC pelo alto conteúdo lipídico (I); a gliose é a cicatriz típica do SNC, substituindo a fibrose colagenosa (II); e a encefalite é inflamação do parênquima com diversas etiologias (III). A afirmação IV está incorreta: neurônios maduros têm capacidade regenerativa muito limitada no SNC (diferente do SNP), e a regeneração axonal completa raramente ocorre.',
+ref:'ZACHARY, J. F. Pathologic Basis of Veterinary Disease. 6. ed. St. Louis: Elsevier, 2017. Cap. 14.'},
+
+// ── NUTRIÇÃO ANIMAL (12 questões) ──
+
+{id:'N01',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>A composição da dieta de ruminantes influencia diretamente o processo de fermentação ruminal e a produção de ácidos graxos voláteis (AGV). Sobre a fermentação ruminal e o metabolismo energético em bovinos, avalie as afirmações:</p>`,
+assertivas:`<p>I. O acetato, o propionato e o butirato são os principais ácidos graxos voláteis produzidos no rúmen, sendo o propionato o precursor gliconeogênico mais importante em bovinos.</p>
+<p>II. Dietas ricas em concentrado favorecem a produção de propionato e butirato em detrimento do acetato, reduzindo o risco de acidose ruminal.</p>
+<p>III. A acidose ruminal aguda pode ocorrer pela ingestão excessiva de carboidratos fermentáveis, levando ao crescimento exacerbado de Streptococcus bovis e produção de ácido láctico.</p>
+<p>IV. A fibra efetiva da dieta estimula a ruminação, aumenta a produção de saliva e eleva o pH ruminal, contribuindo para a prevenção da acidose.</p>`,
+opcoes:['I e II, apenas.','II e III, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I: correto — propionato é o principal precursor gliconeogênico. II: incorreto — dietas com alto concentrado AUMENTAM o risco de acidose ruminal, não diminuem; produzem mais propionato mas também mais lactato em excesso. III: correto — S. bovis prolifera em excesso de amido, produzindo lactato e acidose. IV: correto — fibra estimula ruminação, aumenta salivação e tamponamento do rúmen.',
+ref:'BERCHIELLI, T. T.; PIRES, A. V.; OLIVEIRA, S. G. (Eds.). Nutrição de Ruminantes. 2. ed. Jaboticabal: Funep, 2011. Cap. 4.'},
+
+{id:'N02',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>A silagem é um alimento volumoso amplamente utilizado na pecuária bovina. Um produtor de uma área de pecuária leiteira com cerca de 10 hectares buscou assistência técnica para construção de um silo-trincheira adequado a 50 novilhas, para alimentação com silagem na época de seca, em um período total de 90 dias, no qual cada novilha deva receber 16 kg de silagem/dia. Sabendo-se que a margem de segurança preconizada em literatura é de 15% para compensar as perdas ocorridas na ensilagem, a quantidade de silagem necessária para esses animais no período determinado, em toneladas, será de:</p>`,
+opcoes:['61,2 t','72,0 t','82,8 t','96,0 t'],
+correta:2,
+justificativa:'Cálculo: 50 novilhas × 16 kg/dia × 90 dias = 72.000 kg = 72 toneladas (quantidade base). Aplicando a margem de segurança de 15%: 72 × 1,15 = 82,8 toneladas. Questão retirada integralmente do ENADE 2019, Questão 09.',
+ref:'SILVA, A. M. G. et al. Dossiê Técnico: Ensilagem. Serviço Brasileiro de Respostas Técnicas, 2012. | ENADE 2019, Q09.'},
+
+{id:'N03',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>Os lipídios na dieta dos animais domésticos fornecem energia concentrada, vitaminas lipossolúveis e ácidos graxos essenciais. Em relação ao metabolismo de lipídios e sua importância na nutrição animal, avalie as afirmações:</p>`,
+assertivas:`<p>I. Os ácidos graxos de cadeia longa são absorvidos no intestino delgado incorporados a quilomícrons, transportados pela linfa até a circulação sistêmica.</p>
+<p>II. A beta-oxidação mitocondrial é a via de catabolismo dos ácidos graxos, resultando em produção de acetil-CoA, NADH e FADH₂, que entram na cadeia respiratória.</p>
+<p>III. Os ácidos graxos essenciais (linoleico e alfa-linolênico) podem ser sintetizados de novo pelo organismo animal a partir de glicose, não sendo necessária sua ingestão pela dieta.</p>
+<p>IV. A lipogênese de novo é mais intensa no tecido adiposo e no fígado, e é estimulada pela insulina em estados pós-prandiais.</p>`,
+opcoes:['I e III, apenas.','I, II e IV, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e IV estão corretas: quilomícrons transportam lipídios via linfática (I); a beta-oxidação gera acetil-CoA, NADH e FADH₂ (II); e a lipogênese é estimulada pela insulina no pós-prandial (IV). A afirmação III está incorreta: os ácidos graxos linoleico (ω-6) e alfa-linolênico (ω-3) são ESSENCIAIS justamente porque os animais NÃO conseguem sintetizá-los de novo — precisam ser obtidos pela dieta.',
+ref:'McDONALD, P. et al. Animal Nutrition. 7. ed. Harlow: Pearson, 2011. Cap. 4.'},
+
+{id:'N04',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>As exigências nutricionais dos equinos variam conforme a categoria animal, o nível de atividade e a fase fisiológica. Em relação à nutrição equina, com foco em cavalos de trabalho e éguas em lactação, assinale a opção correta:</p>`,
+opcoes:[
+'A proteína bruta (PB) tem o mesmo valor nutricional independentemente de sua fonte, não havendo distinção entre proteína degradável e não degradável no intestino delgado de equinos.',
+'Em éguas em lactação, as exigências de energia digestível, proteína, cálcio e fósforo são superiores às de éguas em manutenção, em decorrência da demanda para a produção de leite.',
+'O milho e o feno de coast cross apresentam o mesmo valor energético por quilograma de matéria seca para equinos, sendo intercambiáveis na formulação de dietas.',
+'Em cavalos de trabalho intenso, a suplementação com carboidratos estruturais (fibra) é a estratégia mais eficaz para melhorar o desempenho, substituindo os amidos e as gorduras.'],
+correta:1,
+justificativa:'Éguas em lactação têm exigências nutricionais significativamente aumentadas para energia, proteína (aminoácidos para síntese do leite), cálcio e fósforo em relação a éguas em manutenção. Milho e feno têm valores energéticos muito distintos. Em equinos, diferente de ruminantes, a qualidade proteica importa, pois a digestão pré-cecal exige aminoácidos disponíveis no intestino delgado.',
+ref:'NACIONAL RESEARCH COUNCIL (NRC). Nutrient Requirements of Horses. 6. ed. Washington: NAS, 2007.'},
+
+{id:'N05',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>A nutrição de suínos em diferentes fases de vida segue exigências específicas para otimizar o desempenho e a eficiência produtiva. Sobre a nutrição de suínos, avalie as afirmações:</p>`,
+assertivas:`<p>I. A fase de creche (leitões recém-desmamados) exige rações altamente digestíveis, com ingredientes como plasma sanguíneo, lactose e proteína de soja pré-processada, em razão da imaturidade do sistema digestório.</p>
+<p>II. Em suínos em terminação, o excesso de energia na dieta é preferencialmente convertido em proteína muscular, não havendo deposição de gordura em animais com alto potencial genético.</p>
+<p>III. A relação energia:proteína na dieta de suínos deve ser equilibrada para maximizar a deposição de carne magra, sendo o conceito de proteína ideal (balanceamento de aminoácidos essenciais) aplicado para reduzir o excesso de N excretado.</p>
+<p>IV. A fitase é uma enzima adicionada às rações de suínos para melhorar a disponibilidade do fósforo fítico presente nos grãos, reduzindo a necessidade de suplementação com fósforo inorgânico.</p>`,
+opcoes:['I e III, apenas.','II e IV, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I, III e IV estão corretas. Na creche, a digestibilidade é crítica pela imaturidade do TGI (I). O conceito de proteína ideal equilibra aminoácidos essenciais para maximizar deposição proteica e reduzir excreção de N (III). A fitase melhora a digestibilidade do P fítico (IV). A afirmação II está incorreta: o excesso de energia em suínos em terminação é depositado como GORDURA, não como proteína muscular — a síntese proteica tem limite genético.',
+ref:'ROSTAGNO, H. S. et al. Tabelas Brasileiras para Aves e Suínos. 4. ed. Viçosa: UFV, 2017.'},
+
+{id:'N06',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>Os distúrbios metabólicos nutricionais em bovinos de leite ocorrem principalmente no período de transição (3 semanas antes ao mês pós-parto). Sobre as principais doenças metabólicas desse período, avalie as afirmações:</p>`,
+assertivas:`<p>I. A cetose (acetonemia) em vacas leiteiras ocorre quando a demanda energética para produção de leite supera o aporte alimentar, levando ao catabolismo de gordura corporal e acúmulo de corpos cetônicos.</p>
+<p>II. A hipocalcemia puerperal (febre do leite) é mais comum em vacas jovens (primíparas) do que em multíparas de alta produção, pelo maior esforço reprodutivo na primeira lactação.</p>
+<p>III. As dietas com maior diferença cátion-ânion negativa (DCAD negativa) no pré-parto reduzem o risco de hipocalcemia ao induzir leve acidose metabólica e aumentar a resposta dos tecidos ao PTH.</p>
+<p>IV. A esteatose hepática (fígado gordo) é uma complicação do balanço energético negativo pós-parto, em que ácidos graxos não esterificados (NEFA) se acumulam no fígado em excesso.</p>`,
+opcoes:['I e III, apenas.','II e IV, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I, III e IV estão corretas. A cetose resulta do balanço energético negativo (I); a DCAD negativa é estratégia nutricional para prevenção da hipocalcemia (III); e o fígado gordo ocorre pelo excesso de NEFA mobilizados do tecido adiposo (IV). A afirmação II está incorreta: a hipocalcemia puerperal é mais comum em vacas MULTÍPARAS de alta produção (não em primíparas), pois têm maior produção leiteira e maior demanda de cálcio.',
+ref:'GOFF, J. P. The monitoring, prevention and treatment of milk fever and subclinical hypocalcemia in dairy cows. Veterinary Journal, 2008. | ENADE 2023, Q29 (adaptada).'},
+
+{id:'N07',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>A acidose ruminal é uma das principais doenças nutricionais em ruminantes mantidos em confinamento. Em um confinamento de bovinos de corte, após introdução abrupta de dieta com 80% de concentrado, vários animais apresentaram anorexia, salivação excessiva, atonia ruminal e fezes amolecidas. O pH ruminal medido foi de 4,8. Com base no quadro clínico e nutricional, avalie as afirmações:</p>`,
+assertivas:`<p>I. O ácido láctico produzido em excesso é agente irritante para o epitélio ruminal, podendo causar ruminite e absorção de toxinas (acidose lática sistêmica).</p>
+<p>II. Para prevenção da acidose ruminal, a adaptação ao concentrado deve ser gradual (7 a 21 dias), iniciando com maior proporção de volumoso e aumentando o concentrado progressivamente.</p>
+<p>III. O uso de tampões ruminais (bicarbonato de sódio e óxido de magnésio) na ração pode auxiliar na prevenção da acidose ao manter o pH ruminal mais elevado.</p>
+<p>IV. Na acidose ruminal grave, a ruminotomia com esvaziamento do rúmen e reposição de fluidos é uma opção terapêutica indicada.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas. O ácido láctico lesiona o epitélio ruminal e pode causar acidose sistêmica (I). A adaptação gradual ao concentrado é a principal medida preventiva (II). Tampões como bicarbonato de sódio são amplamente utilizados na prevenção (III). Em casos graves, a ruminotomia e a fluidoterapia são indicadas (IV). Questão baseada no ENADE 2013, Q16.',
+ref:'BLOOD, D. C.; RADOSTITS, O. M. Clínica Veterinária. 7. ed. Rio de Janeiro: Guanabara Koogan, 1991. | ENADE 2013, Q16 (adaptada).'},
+
+{id:'N08',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>A nutrição de aves poedeiras é influenciada diretamente pelo ambiente térmico. Uma pesquisa avaliou galinhas poedeiras em três temperaturas (20°C, 26°C e 32°C), medindo consumo de ração (CR), consumo de água (CÁg), postura (P), peso do ovo (PO) e outros parâmetros. Os resultados mostraram que, a 32°C, houve redução do CR, aumento do CÁg, redução da postura e piora na qualidade dos ovos em relação a 20°C e 26°C. Com base nesses dados, assinale a opção correta:</p>`,
+opcoes:[
+'As três temperaturas avaliadas proporcionaram conforto térmico às aves, pois todas permitiram algum nível de postura.',
+'O aumento do consumo de água a 32°C é um mecanismo compensatório para dissipar calor por evaporação respiratória, sendo esperado em condições de estresse térmico.',
+'A redução do consumo de ração a 32°C é causada exclusivamente pelo aumento da densidade da ração, não pelo estresse térmico.',
+'O peso do ovo e a gravidade específica mantiveram-se iguais nas três temperaturas, evidenciando que o estresse térmico não afeta a qualidade interna dos ovos.'],
+correta:1,
+justificativa:'Em estresse térmico, as aves aumentam a frequência respiratória (ofegação) para dissipar calor por via evaporativa, aumentando a perda de água e, consequentemente, o consumo de água. A 32°C, o estresse térmico reduz o consumo alimentar (para diminuir o calor metabólico), prejudica a postura e a qualidade dos ovos. Questão baseada no ENADE 2016, Q09.',
+ref:'OLIVEIRA, D. L. et al. Desempenho e qualidade de ovos de galinhas poedeiras criadas em gaiolas enriquecidas. Rev. Bras. Eng. Agríc. Ambiental, v.18, n.11, 2014. | ENADE 2016, Q09 (adaptada).'},
+
+{id:'N09',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>O Brasil destaca-se como um dos principais geradores de metano entérico no mundo devido ao seu grande rebanho bovino criado a pasto. Sobre as estratégias nutricionais para redução da emissão de metano (CH₄) por ruminantes, avalie as afirmações:</p>`,
+assertivas:`<p>I. O manejo adequado das pastagens, o melhoramento genético de forrageiras e o uso de espécies de maior digestibilidade são estratégias que diminuem a emissão de metano.</p>
+<p>II. Os ionóforos (como a monensina) estão entre os aditivos conhecidos como redutores da produção de metano, por alterarem a microbiota ruminal e reduzir a população de arqueias metanogênicas.</p>
+<p>III. A utilização de dietas com menor digestibilidade e maior teor de parede celular reduz a metanogênese, sendo a principal prática de manejo para esse fim.</p>
+<p>IV. O uso de alimentos com alto teor de lipídeos pode reduzir a produção de metano, mas deve ser monitorado pois concentrações elevadas inibem a fermentação ruminal.</p>`,
+opcoes:['I e III, apenas.','II e IV, apenas.','I, II e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I, II e IV estão corretas. Forrageiras de maior digestibilidade reduzem a fração fibrosa e o tempo de fermentação, diminuindo a metanogênese (I). Ionóforos alteram a microbiota ruminal reduzindo arqueias metanogênicas (II). Lipídeos em concentrações moderadas reduzem CH₄ mas em excesso podem inibir a fermentação (IV). A afirmação III está incorreta: dietas com menor digestibilidade e maior fibra AUMENTAM a produção de metano, não diminuem. Questão baseada no ENADE 2023, Q25.',
+ref:'BERCHIELLI, T. T.; PIRES, A. V.; OLIVEIRA, S. G. (Eds.). Nutrição de Ruminantes. 2. ed. Jaboticabal: Funep, 2011. | ENADE 2023, Q25 (adaptada).'},
+
+{id:'N10',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>As vitaminas lipossolúveis (A, D, E e K) têm papéis específicos no metabolismo animal. Em relação à vitamina D e sua importância em animais domésticos, assinale a opção correta:</p>`,
+opcoes:[
+'A vitamina D3 (colecalciferol) é absorvida diretamente pelo intestino e age imediatamente sem necessitar de ativação metabólica.',
+'A forma ativa da vitamina D é o calcitriol (1,25-diidroxicolecalciferol), produzido no rim pela hidroxilação do calcifediol, e atua aumentando a absorção intestinal de cálcio e fósforo.',
+'A deficiência de vitamina D em animais jovens causa osteoporose, caracterizada por perda de densidade óssea em animais com esqueleto já formado.',
+'A vitamina D age exclusivamente sobre o tecido ósseo, sem exercer efeito sobre o intestino ou o rim.'],
+correta:1,
+justificativa:'A vitamina D3 ingesta ou sintetizada na pele sofre duas hidroxilações: no fígado (25-OH) e no rim (1,25-OH = calcitriol). O calcitriol é a forma ativa e atua aumentando a absorção intestinal de Ca²⁺ e PO₄³⁻ e a reabsorção renal. Em filhotes, sua deficiência causa raquitismo (não osteoporose). A vitamina D também atua no rim e no intestino, além dos ossos.',
+ref:'McDONALD, P. et al. Animal Nutrition. 7. ed. Harlow: Pearson, 2011. Cap. 5.'},
+
+{id:'N11',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>A dieta de equinos de alto desempenho exige atenção especial ao fornecimento de energia e à prevenção de distúrbios digestivos. Um garanhão Quarto de Milha de 6 anos mantido em baias, alimentado com feno seco e 5 kg de concentrado, apresenta episódios recorrentes de cólica. Sobre a nutrição equina e a prevenção de cólica, avalie as afirmações:</p>`,
+assertivas:`<p>I. O fornecimento de água fresca ad libitum é fundamental para a saúde digestiva de equinos, pois a desidratação contribui para o ressecamento do conteúdo intestinal e predispõe à impactação.</p>
+<p>II. Dietas baseadas predominantemente em concentrado, com baixo aporte de forragem, alteram a microbiota cecal e aumentam o risco de cólica por distúrbio da fermentação.</p>
+<p>III. A diminuição do tempo de pastejo e o confinamento em baias sem acesso a forragem fresca não influenciam a frequência de cólica em equinos.</p>
+<p>IV. O aumento progressivo do concentrado na dieta, sem ajuste do teor de fibra, é um fator de risco para acidose cecal e cólica em equinos.</p>`,
+opcoes:['I e III, apenas.','I, II e IV, apenas.','II e III, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e IV estão corretas: a hidratação adequada previne impactação (I); alto concentrado/baixa forragem altera a microbiota e predispõe a cólica (II); e o excesso de concentrado pode causar acidose cecal e cólica (IV). A afirmação III está incorreta: o confinamento em baias com pouco acesso a forragem fresca AUMENTA o risco de cólica.',
+ref:'FRAPE, D. Equine Nutrition and Feeding. 4. ed. Oxford: Wiley-Blackwell, 2010. Cap. 8.'},
+
+{id:'N12',disc:'nutricao',badge:'Nutrição Animal',
+enunciado:`<p>Os minerais são nutrientes essenciais para diversas funções metabólicas. O fotoperíodo e a suplementação mineral são fatores que influenciam o desempenho reprodutivo e produtivo de bovinos leiteiros. Em relação à suplementação com macrominerais, avalie as afirmações:</p>`,
+assertivas:`<p>I. O cálcio é o mineral mais abundante no organismo animal, com cerca de 99% depositado no esqueleto e nos dentes, sendo fundamental para a contração muscular, coagulação e transmissão nervosa.</p>
+<p>II. A osteofagia (ingestão de ossos) em bovinos é sinal clássico de deficiência de fósforo, que causa redução do apetite, queda na produção leiteira e alterações reprodutivas.</p>
+<p>III. O sódio e o cloreto (eletrólitos) participam do equilíbrio ácido-base e da regulação osmótica, sendo o sal comum (NaCl) a forma mais prática de suplementação em bovinos a pasto.</p>
+<p>IV. O magnésio é necessário em grandes quantidades pela vaca em lactação, sendo a hipomagnesiemia a causa mais comum de febre do leite em bovinos de alta produção.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e III estão corretas. O cálcio tem distribuição e funções clássicas descritas (I). A osteofagia é sinal típico de deficiência de fósforo (II). NaCl é fundamental para eletrólitos e é suplementado como sal mineral (III). A afirmação IV está incorreta: a hipomagnesiemia causa TETANIA DA PASTAGEM, não febre do leite; a febre do leite (hipocalcemia puerperal) é causada por deficiência de CÁLCIO.',
+ref:'PEIXOTO, P. V. et al. Deficiências minerais em ruminantes. In: RIET-CORREA, F. et al. Doenças de Ruminantes e Equídeos. 3. ed. Santa Maria: Pallotti, 2007.'},
+
+// ── GENÉTICA E MELHORAMENTO ANIMAL (12 questões) ──
+
+{id:'G01',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A seleção é a principal ferramenta do melhoramento genético animal. Em relação aos princípios de seleção e resposta à seleção, avalie as afirmações:</p>`,
+assertivas:`<p>I. A herdabilidade (h²) indica a proporção da variância fenotípica total explicada pela variância genética aditiva, e quanto maior a h², maior é a resposta esperada à seleção.</p>
+<p>II. A seleção massal (baseada apenas no fenótipo do próprio indivíduo) é mais eficiente do que a seleção com base em BLUP para caracteres de alta herdabilidade.</p>
+<p>III. O diferencial de seleção representa a superioridade média dos indivíduos selecionados em relação à média da população, e a resposta à seleção é calculada como R = h² × DS.</p>
+<p>IV. Caracteres com baixa herdabilidade (como fertilidade) são melhorados mais eficientemente por seleção baseada em fenótipo individual do que por métodos que utilizam informações de parentes.</p>`,
+opcoes:['I e III, apenas.','I, II e III, apenas.','I e II, apenas.','I, II, III e IV.'],
+correta:0,
+justificativa:'I e III estão corretas: h² é a proporção da variância aditiva sobre a total (I); e a resposta à seleção é R = h² × DS (III). A afirmação II está incorreta: para caracteres de alta herdabilidade, a seleção massal pode ser eficiente, mas o BLUP usa mais informações e é sempre superior em precisão. A afirmação IV está incorreta: caracteres com BAIXA herdabilidade se beneficiam MAIS de informações de parentes (BLUP, seleção familiar) do que de fenótipo individual.',
+ref:'FALCONER, D. S.; MACKAY, T. F. C. Introduction to Quantitative Genetics. 4. ed. Harlow: Longman, 1996. Cap. 11.'},
+
+{id:'G02',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A consanguinidade é o acasalamento entre indivíduos aparentados e tem consequências importantes sobre a variabilidade genética e o desempenho dos animais. Sobre consanguinidade e cruzamento, avalie as afirmações:</p>`,
+assertivas:`<p>I. O coeficiente de consanguinidade (F) representa a probabilidade de que dois alelos em um loco, no mesmo indivíduo, sejam idênticos por descendência (IBD).</p>
+<p>II. A depressão por consanguinidade é causada pelo aumento da homozigose, que expõe alelos recessivos deletérios e reduz o desempenho em caracteres ligados ao fitness.</p>
+<p>III. O cruzamento entre raças distintas gera vigor híbrido (heterose), que resulta do aumento da heterozigose e da complementaridade entre as raças.</p>
+<p>IV. A heterose individual é observada diretamente no produto do cruzamento, enquanto a heterose materna manifesta-se no desempenho do produto em função do ambiente materno melhorado.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas. F representa a probabilidade de IBD (I); a depressão por consanguinidade resulta do aumento da homozigose e exposição de alelos deletérios (II); o cruzamento gera heterose pela heterozigose e complementaridade (III); e a distinção entre heterose individual e materna é clássica do melhoramento animal (IV).',
+ref:'PEREIRA, J. C. C. Melhoramento Genético Aplicado à Produção Animal. 6. ed. Belo Horizonte: FEP-MVZ, 2012. Cap. 8.'},
+
+{id:'G03',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A genética de populações estuda as frequências alélicas e genotípicas e seus fatores de mudança. O equilíbrio de Hardy-Weinberg descreve a distribuição genotípica esperada em populações ideais. Avalie as afirmações:</p>`,
+assertivas:`<p>I. O princípio de Hardy-Weinberg estabelece que, em uma população grande, com acasalamento aleatório e sem seleção, mutação, migração ou deriva genética, as frequências alélicas e genotípicas permanecem constantes de geração a geração.</p>
+<p>II. A deriva genética é mais intensa em populações grandes, pois a flutuação amostral das frequências alélicas é proporcionalmente maior nesses casos.</p>
+<p>III. O tamanho efetivo da população (Ne) é sempre menor ou igual ao tamanho real (N) e influencia a taxa de perda de variabilidade genética por deriva.</p>
+<p>IV. A seleção natural é o único fator capaz de alterar as frequências alélicas em uma população, não havendo efeito da mutação ou da migração.</p>`,
+opcoes:['I e III, apenas.','I, II e III, apenas.','I e II, apenas.','I, II, III e IV.'],
+correta:0,
+justificativa:'I e III estão corretas. O equilíbrio HW pressupõe população infinita, acasalamento aleatório e ausência de forças evolutivas (I). O Ne é sempre ≤ N e determina a velocidade de fixação/perda alélica por deriva (III). A afirmação II está incorreta: a deriva genética é mais intensa em populações PEQUENAS, não grandes. A afirmação IV está incorreta: seleção, mutação, migração e deriva são todas forças evolutivas que alteram frequências alélicas.',
+ref:'FALCONER, D. S.; MACKAY, T. F. C. Introduction to Quantitative Genetics. 4. ed. Harlow: Longman, 1996. Cap. 3.'},
+
+{id:'G04',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A genética quantitativa estuda caracteres contínuos influenciados por múltiplos genes e pelo ambiente. Sobre os componentes da variância fenotípica e sua aplicação no melhoramento, assinale a opção correta:</p>`,
+opcoes:[
+'A variância genética total é composta apenas pela variância aditiva, sendo os efeitos de dominância e epistasia desconsiderados nos modelos de melhoramento moderno.',
+'A variância aditiva é a única componente da variância genética que é transmitida integralmente dos pais para a prole e que responde à seleção, sendo a base da herdabilidade no sentido estrito.',
+'A herdabilidade no sentido amplo inclui apenas a variância aditiva, sendo sempre maior do que a herdabilidade no sentido estrito.',
+'A repetibilidade de um caráter é sempre maior do que a herdabilidade, pois inclui componentes ambientais permanentes que não são genéticos.'],
+correta:1,
+justificativa:'A variância aditiva (Va) é o componente transmitido integralmente na reprodução sexual, base da herdabilidade no sentido estrito (h² = Va/Vp). A variância de dominância e de epistasia não são plenamente transmitidas à progênie. A herdabilidade no sentido AMPLO inclui Va + Vd + Vi (todos os componentes genéticos), sendo maior que a herdabilidade estrita. A repetibilidade inclui Va + efeitos genéticos permanentes + ambiente permanente — pode ser maior que h².',
+ref:'PEREIRA, J. C. C. Melhoramento Genético Aplicado à Produção Animal. 6. ed. Belo Horizonte: FEP-MVZ, 2012. Cap. 5.'},
+
+{id:'G05',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>O melhoramento genético de suínos no Brasil tem avançado significativamente nas últimas décadas. Sobre programas de melhoramento de suínos e as características incluídas nos índices de seleção, avalie as afirmações:</p>`,
+assertivas:`<p>I. As características de eficiência reprodutiva (tamanho de leitegada, número de leitões nascidos vivos) apresentam baixa herdabilidade e dependem muito do ambiente e do manejo.</p>
+<p>II. A espessura de toucinho (ET) e a área de olho de lombo (AOL) têm herdabilidade moderada a alta e são indicadores utilizados para estimar a composição de carcaça em suínos.</p>
+<p>III. O ganho de peso diário (GPD) e a conversão alimentar são caracteres de crescimento com herdabilidade moderada, importantes para a eficiência produtiva na criação de suínos.</p>
+<p>IV. Os índices de seleção modernos em suínos (Índice de Valor Genético Total — IVGT) combinam características de crescimento, carcaça e reprodução de forma ponderada, visando o lucro global da cadeia produtiva.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','II e IV, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas e refletem o estado atual do melhoramento de suínos. Características reprodutivas têm baixa h² (I); ET e AOL têm h² moderada a alta e são marcadores de carcaça (II); GPD e CA são de h² moderada e importância econômica (III); e os índices modernos são multivariados e economicamente ponderados (IV). Baseada no ENADE 2016, Q32.',
+ref:'CAMPOS, E. J.; SILVA, M. A. Genética e Melhoramento de Aves e Suínos. Jaboticabal: Funep, 2009. | ENADE 2016, Q32 (adaptada).'},
+
+{id:'G06',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A inseminação artificial (IA) é a biotécnica reprodutiva mais difundida em bovinos e tem papel central na disseminação de genes de alto valor. Sobre a IA e suas vantagens em relação à monta natural, avalie as afirmações:</p>`,
+assertivas:`<p>I. A IA permite o uso de sêmen de reprodutores superiores por um número muito maior de fêmeas do que seria possível pela monta natural, acelerando o ganho genético.</p>
+<p>II. A IA reduz os riscos de transmissão de doenças venéreas, como tricomoníase e campilobacteriose, que são transmitidas pelo contato direto durante a cópula.</p>
+<p>III. Entre as desvantagens da IA, destaca-se a necessidade de detecção precisa do estro e de técnica apurada para deposição do sêmen no momento adequado.</p>
+<p>IV. O uso de sêmen sexado na IA garante 100% de precisão na determinação do sexo da progênie, sem nenhuma redução na taxa de concepção em relação ao sêmen convencional.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e III estão corretas e descrevem adequadamente vantagens e desvantagens da IA. A afirmação IV está incorreta: o sêmen sexado tem precisão de 85-90% na determinação do sexo (não 100%) e apresenta taxa de concepção geralmente inferior à do sêmen convencional, por causa dos danos causados pelo processo de separação dos espermatozoides por citometria de fluxo.',
+ref:'HAFEZ, B.; HAFEZ, E. S. E. Reprodução Animal. 7. ed. São Paulo: Manole, 2004. Cap. 21.'},
+
+{id:'G07',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>Os modos de interação gênica (epistasia) produzem relações fenotípicas que diferem do padrão mendeliano clássico. Em um cruzamento entre duas linhagens puras de aves, a proporção fenotípica observada na F2 foi de 12 branca : 3 colorida : 1 branca (dupla recessive). Esse resultado sugere qual tipo de interação gênica?</p>`,
+opcoes:[
+'Epistasia recessiva — em que o genótipo homozigoto recessivo em um loco suprime a expressão do outro loco.',
+'Epistasia dominante — em que o alelo dominante em um loco inibe a expressão do outro loco, produzindo a proporção 12:3:1.',
+'Dominância incompleta — em que o heterozigoto tem fenótipo intermediário em relação aos dois homozigotos.',
+'Codominância — em que ambos os alelos se expressam no heterozigoto, gerando fenótipos mistos.'],
+correta:1,
+justificativa:'A proporção 12:3:1 em F2 é característica de epistasia dominante, na qual o alelo dominante em um loco (gene inibidor) suprime a expressão de outro loco. Nessa proporção, 12 têm pelo menos um alelo dominante no loco inibidor (fenótipo inibido = branco), 3 são recessivos para o inibidor mas com alelo dominante no outro loco (colorido), e 1 é recessivo em ambos os locos (duplo recessivo = branco).',
+ref:'GRIFFITHS, A. J. F. et al. Introdução à Genética. 10. ed. Rio de Janeiro: Guanabara Koogan, 2013. Cap. 6.'},
+
+{id:'G08',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A seleção para características de carcaça em bovinos tem grande impacto econômico na produção de carne. Sobre seleção e avaliação genética em bovinos de corte, avalie as afirmações:</p>`,
+assertivas:`<p>I. A DEP (Diferença Esperada na Progênie) é uma medida da superioridade genética esperada de um reprodutor em relação à média da raça para determinada característica.</p>
+<p>II. O BLUP (Best Linear Unbiased Prediction) é o método padrão para estimar os valores genéticos dos animais, pois corrige os efeitos de ambiente e utiliza todas as informações disponíveis de parentes.</p>
+<p>III. A avaliação genômica, que utiliza marcadores de DNA (SNPs) distribuídos pelo genoma, permite predizer o valor genético de animais jovens antes da obtenção de fenótipo, reduzindo o intervalo de gerações.</p>
+<p>IV. O ganho genético anual é inversamente proporcional ao intervalo de gerações, de modo que estratégias que reduzam o intervalo de gerações aumentam o progresso genético por unidade de tempo.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas e descrevem adequadamente os fundamentos da avaliação genética moderna. DEP é a medida de superioridade relativa à média da raça (I); BLUP é o método padrão de estimação de valores genéticos (II); a genômica reduz o intervalo de gerações ao predizer valores genéticos jovens (III); e o ganho genético = [precisão × intensidade de seleção × desvio padrão genético] / intervalo de gerações — logo reduzir o intervalo aumenta o ganho anual (IV).',
+ref:'PEREIRA, J. C. C. Melhoramento Genético Aplicado à Produção Animal. 6. ed. Belo Horizonte: FEP-MVZ, 2012. Cap. 12.'},
+
+{id:'G09',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A genética molecular tem revolucionado o melhoramento animal. Sobre as aplicações da genética molecular e da genômica no melhoramento de animais domésticos, assinale a opção correta:</p>`,
+opcoes:[
+'Os marcadores moleculares do tipo SNP (polimorfismos de nucleotídeo único) são utilizados apenas para identificação de parentesco, sem aplicação em predição de valores genéticos.',
+'A seleção assistida por marcadores (MAS) utiliza a associação entre marcadores moleculares e QTLs (locos de caracteres quantitativos) para melhorar a precisão da seleção para características de difícil mensuração.',
+'A sequência completa do genoma de uma espécie elimina a necessidade de avaliações fenotípicas em programas de melhoramento, pois o valor genético pode ser estimado apenas pelo DNA.',
+'Os painéis de SNPs de alta densidade são utilizados exclusivamente para identificação racial, não tendo aplicação em avaliação genômica.'],
+correta:1,
+justificativa:'A MAS (Marker-Assisted Selection) associa marcadores moleculares a QTLs e é especialmente útil para características de baixa herdabilidade, difícil mensuração ou expressão tardia (como qualidade de carcaça, fertilidade e resistência a doenças). Os SNPs são base da avaliação genômica e também do estudo de parentesco. Fenótipos continuam sendo essenciais mesmo com genômica.',
+ref:'HAYES, B. J.; GODDARD, M. E. Genome-wide association and genomic selection in animal breeding. Genome, v. 53, n. 11, 2010.'},
+
+{id:'G10',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>O tamanho efetivo da população (Ne) é um parâmetro fundamental para a conservação da variabilidade genética em raças domésticas. Em relação ao Ne e à conservação genética em raças locais brasileiras, avalie as afirmações:</p>`,
+assertivas:`<p>I. O tamanho efetivo da população (Ne) é sempre menor ou igual ao número real de reprodutores (N), e é especialmente reduzido quando a razão entre machos e fêmeas reprodutores é muito desigual.</p>
+<p>II. Populações com Ne &lt; 50 indivíduos estão em risco imediato de extinção por deriva genética, enquanto populações com Ne &gt; 500 são consideradas seguras a longo prazo.</p>
+<p>III. A conservação de germoplasma (sêmen e embriões criopreservados) é uma estratégia ex situ importante para preservar a variabilidade genética de raças em risco de extinção.</p>
+<p>IV. A rotação de reprodutores e o monitoramento do coeficiente médio de consanguinidade são estratégias in situ para minimizar a perda de variabilidade genética em núcleos conservadores.</p>`,
+opcoes:['I e II, apenas.','I, III e IV, apenas.','II e III, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas. O Ne é sempre ≤ N e sofre influência da razão de sexos (I); os limites Ne < 50 e Ne > 500 são referências clássicas da biologia da conservação (II); a criopreservação de germoplasma é estratégia ex situ fundamental (III); e a rotação de reprodutores e o monitoramento de consanguinidade são práticas in situ essenciais (IV).',
+ref:'FRANKHAM, R.; BALLOU, J. D.; BRISCOE, D. A. Introduction to Conservation Genetics. 2. ed. Cambridge: Cambridge University Press, 2010.'},
+
+{id:'G11',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>O melhoramento de bovinos leiteiros no Brasil envolve o uso intensivo de touros provados. Em uma propriedade leiteira, o produtor deseja aumentar a produção de leite do rebanho com DEP positiva para produção de leite. Sobre o programa de melhoramento e os critérios de seleção aplicados, avalie as assertivas e a relação proposta:</p>
+<p><strong>I.</strong> A utilização de touros com DEP alta e positiva para produção de leite, quando aplicada sobre fêmeas de mérito genético médio, resulta em progênie com valores genéticos superiores à média do rebanho materno.</p>
+<p><strong>PORQUE</strong></p>
+<p><strong>II.</strong> A DEP representa metade do valor genético do reprodutor, de modo que as filhas receberão, em média, metade da superioridade genética do pai adicionada ao valor genético da mãe.</p>`,
+opcoes:[
+'As assertivas I e II são verdadeiras, e a II é uma justificativa correta da I.',
+'As assertivas I e II são verdadeiras, mas a II não é uma justificativa correta da I.',
+'A assertiva I é verdadeira e a II é falsa.',
+'A assertiva I é falsa e a II é verdadeira.'],
+correta:0,
+justificativa:'Ambas as assertivas são verdadeiras e a II justifica a I corretamente. A DEP é expressa como a superioridade esperada nas progênies em relação à média da raça — ela representa metade do valor genético aditivo do reprodutor (pois cada progenitor contribui com metade do genoma). Assim, ao cruzar um touro com DEP positiva com uma fêmea de mérito médio, as filhas terão, em média, valor genético superior à média do rebanho materno.',
+ref:'PEREIRA, J. C. C. Melhoramento Genético Aplicado à Produção Animal. 6. ed. Belo Horizonte: FEP-MVZ, 2012. Cap. 10.'},
+
+{id:'G12',disc:'genetica',badge:'Genética e Melhoramento Animal',
+enunciado:`<p>A biotecnologia reprodutiva tem ampliado as ferramentas disponíveis para o melhoramento genético animal. A produção in vitro de embriões (PIVE) é uma das biotécnicas que permite obter maior número de progênies de fêmeas geneticamente superiores. Sobre a PIVE em bovinos, avalie as afirmações:</p>`,
+assertivas:`<p>I. A etapa de maturação in vitro dos oócitos envolve mudanças nucleares (retomada da meiose) e citoplasmáticas necessárias para que o oócito adquira competência para ser fecundado.</p>
+<p>II. A fecundação in vitro exige que os espermatozoides passem por um processo de capacitação in vitro antes de serem incubados com os oócitos maduros.</p>
+<p>III. Os embriões produzidos in vitro apresentam, em geral, as mesmas características morfológicas e taxas de prenhez que os embriões produzidos in vivo, sendo totalmente intercambiáveis.</p>
+<p>IV. A punção folicular guiada por ultrassom (OPU) permite a coleta de oócitos em fêmeas vivas, podendo ser realizada repetidamente, inclusive em fêmeas gestantes até o terceiro mês de gestação.</p>`,
+opcoes:['I e II, apenas.','I, II e IV, apenas.','III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e IV estão corretas. A maturação in vitro é a etapa inicial da PIVE, envolvendo mudanças nucleares e citoplasmáticas (I). A capacitação espermática in vitro (por heparina ou ionóforo de cálcio) é necessária para a FIV (II). A OPU pode ser realizada em fêmeas gestantes até o 3º mês (IV). A afirmação III está incorreta: embriões de PIVE diferem dos in vivo em composição lipídica, tamanho celular e taxas de prenhez, sendo geralmente inferiores. Questão baseada no ENADE 2023, Q33.',
+ref:'MELLO, R. R. C. et al. Produção in vitro de embriões em bovinos. Rev. Bras. Reprod. Anim., v. 40, n. 2, 2016. | ENADE 2023, Q33 (adaptada).'},
+
+// ── EQUIDEOCULTURA (6 questões) ──
+
+{id:'E01',disc:'equideo',badge:'Equideocultura',
+enunciado:`<p>Um equino mestiço, de 5 anos, pesando 400 kg, é atendido com sinais clínicos de inquietação, decúbito esternal, claudicação e tremores musculares nos membros torácicos. A alimentação é composta predominantemente por grãos (milho) e feno de alfafa. Ao exame clínico: EC 6/9, taquicardia (64 bpm), hipertermia do estojo córneo dos membros torácicos e pulso digital presente. A radiografia revela perda de paralelismo entre a superfície dorsal da falange distal e a muralha do casco. Com base no caso, avalie as afirmações:</p>`,
+assertivas:`<p>I. O acometimento dos membros torácicos, como o verificado, é incomum, pois a laminite costuma afetar membros pélvicos.</p>
+<p>II. Condições metabólicas como resistência insulínica e síndrome metabólica equina podem estar relacionadas à ocorrência de laminite.</p>
+<p>III. O excesso de grãos de milho na dieta pode ter predisposto à proliferação de microrganismos produtores de toxinas, que prejudicam a circulação das extremidades e agem de forma pró-inflamatória.</p>
+<p>IV. O principal sinal radiográfico desse caso é a perda de paralelismo entre a superfície dorsal da falange distal e a muralha do casco.</p>`,
+opcoes:['I e II, apenas.','I, III e IV, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'A afirmação I está incorreta: a laminite acomete preferencialmente os membros TORÁCICOS em equinos (80-90% dos casos), não os pélvicos. II, III e IV estão corretas: síndrome metabólica e resistência insulínica são fatores de risco (II); excesso de amido promove proliferação de Streptococcus bovis e Lactobacillus, com produção de toxinas vasoativas (III); e a perda de paralelismo é o sinal radiográfico clássico de rotação da falange distal (IV). Questão baseada no ENADE 2019, Q14.',
+ref:'STASHAK, T. S. Adams — Claudicação em Equinos. 5. ed. São Paulo: Roca, 2006. | ENADE 2019, Q14 (adaptada).'},
+
+{id:'E02',disc:'equideo',badge:'Equideocultura',
+enunciado:`<p>A síndrome cólica é a principal causa de mortalidade em equinos. Um garanhão de 6 anos, Quarto de Milha, é atendido com sinais de cólica há 12 horas, com piora progressiva e sem resposta a analgésicos. O exame clínico revela FC de 70 bpm, TPC de 3 segundos, mucosas pálidas e sons intestinais ausentes à auscultação. Sobre a síndrome cólica em equinos, assinale a opção correta:</p>`,
+opcoes:[
+'A endotoxemia e a síndrome da resposta inflamatória sistêmica são distúrbios associados aos quadros de abdome agudo e responsáveis por elevada mortalidade entre os equinos.',
+'Os casos de cólica intestinal sempre têm boa resposta ao tratamento conservador, sem necessidade de cirurgia, principalmente os decorrentes de obstruções.',
+'O tempo de preenchimento capilar superior a 8 segundos e hematócrito superior a 60% são indicadores de evolução clínica satisfatória no pós-operatório.',
+'A dieta com concentrado rico em carboidratos solúveis e alto teor de fibra é fator pouco relacionado a episódios de cólica.'],
+correta:0,
+justificativa:'A endotoxemia e a SRIS (síndrome da resposta inflamatória sistêmica) são complicações graves dos quadros de abdome agudo em equinos e são responsáveis pela elevada mortalidade. TPC > 3s e FC > 60 bpm são sinais de gravidade. Obstruções geralmente NÃO respondem ao tratamento conservador. Concentrado rico em carboidratos é um fator de risco importante para cólica. Questão baseada no ENADE 2023, Q14.',
+ref:'THOMASSIAN, A. Enfermidades dos Cavalos. 4. ed. São Paulo: Varela, 2005. | ENADE 2023, Q14 (adaptada).'},
+
+{id:'E03',disc:'equideo',badge:'Equideocultura',
+enunciado:`<p>A equideocultura brasileira tem destaque mundial, com o Brasil possuindo o 3.º maior rebanho de equinos do mundo. Sobre o manejo sanitário e reprodutivo de equinos, avalie as afirmações:</p>`,
+assertivas:`<p>I. A pitiose equina, causada pelo oomiceto Pythium insidiosum, é uma importante dermatopatia em equinos de regiões tropicais, associada ao contato com áreas alagadas.</p>
+<p>II. As éguas são classificadas como poliéstricas estacionais de fotoperíodo positivo, com estações reprodutivas mais ativas durante os dias longos da primavera e do verão.</p>
+<p>III. A gestação em éguas dura em média 320 a 340 dias (aproximadamente 11 meses), sendo as potrancas geralmente precoces ao nascer, com reflexo de sucção presente.</p>
+<p>IV. A anestesia epidural em equinos é realizada no espaço lombossacro, sendo a xilazina a 1% o fármaco mais indicado para cirurgias de longa duração nessa via.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e III estão corretas. A pitiose está associada a áreas alagadas (I); éguas são poliéstricas de fotoperíodo positivo (II); a gestação equina dura ~330 dias com potrancas precoces (III). A afirmação IV está incorreta: a anestesia epidural em equinos é realizada no espaço sacrococcígeo ou intercoccígeo (não lombossacro), e a lidocaína é mais comumente usada para bloqueios de curta duração; a xilazina é opção, mas a afirmação inverte a localização.',
+ref:'THOMASSIAN, A. Enfermidades dos Cavalos. 4. ed. São Paulo: Varela, 2005. Cap. 7.'},
+
+{id:'E04',disc:'equideo',badge:'Equideocultura',
+enunciado:`<p>O bem-estar animal em equinos de trabalho e esporte é um tema crescente na medicina veterinária. Sobre o bem-estar e o manejo de equinos, avalie as assertivas e a relação proposta:</p>
+<p><strong>I.</strong> Equinos confinados em baias sem acesso a pastagem ou interação social com outros animais estão mais susceptíveis ao desenvolvimento de estereotipias (vícios), como o tique de urso e o aerofagia.</p>
+<p><strong>PORQUE</strong></p>
+<p><strong>II.</strong> As estereotipias em equinos estão associadas ao manejo inadequado — como restrição de movimento, isolamento social e dieta com excesso de concentrado — que compromete o comportamento natural da espécie.</p>`,
+opcoes:[
+'As assertivas I e II são verdadeiras, e a II é uma justificativa correta da I.',
+'As assertivas I e II são verdadeiras, mas a II não é uma justificativa correta da I.',
+'A assertiva I é verdadeira e a II é falsa.',
+'A assertiva I é falsa e a II é verdadeira.'],
+correta:0,
+justificativa:'Ambas as assertivas são verdadeiras e a II justifica a I. O confinamento excessivo, o isolamento social e a dieta desequilibrada (alto concentrado, baixo volumoso) são fatores de risco bem estabelecidos para o desenvolvimento de estereotipias em equinos. As estereotipias surgem como resposta a ambientes que frustram os comportamentos naturais da espécie.',
+ref:'MCGREEVY, P. D. Equine Behavior: A Guide for Veterinarians and Equine Scientists. 2. ed. Philadelphia: Elsevier, 2012.'},
+
+{id:'E05',disc:'equideo',badge:'Equideocultura',
+enunciado:`<p>A avaliação clínica de equinos inclui parâmetros físicos e hematológicos que auxiliam no diagnóstico de enfermidades. Em um equino com suspeita de síndrome cólica grave, os seguintes valores foram obtidos: FC = 72 bpm; TPC = 4 s; Ht = 52%; proteínas plasmáticas totais = 9,0 g/dL; lactato plasmático = 6,5 mEq/L; fibrinogênio = 750 mg/dL. Com base nesses parâmetros, qual é a interpretação mais adequada?</p>`,
+opcoes:[
+'Os parâmetros são todos normais e indicam prognóstico favorável sem necessidade de intervenção cirúrgica.',
+'Os parâmetros indicam desidratação, comprometimento circulatório e processo inflamatório ativo, sugerindo quadro grave com indicação de avaliação para cirurgia.',
+'O lactato elevado indica exclusivamente alcalose metabólica, sem relação com isquemia tecidual.',
+'O fibrinogênio elevado é um achado isolado sem significado clínico em equinos com cólica.'],
+correta:1,
+justificativa:'O conjunto de achados indica quadro grave: FC elevada (normal: 28–44 bpm); TPC > 2 s indica comprometimento circulatório; Ht elevado e PPT aumentadas indicam desidratação e hemoconcentração; lactato elevado (>2 mEq/L) indica hipoperfusão tecidual e acidose lática; fibrinogênio elevado indica inflamação sistêmica. Esses parâmetros apontam para prognóstico reservado com provável necessidade de cirurgia.',
+ref:'REED, S. M.; BAYLY, W. M.; SELLON, D. C. Equine Internal Medicine. 4. ed. St. Louis: Elsevier, 2018.'},
+
+{id:'E06',disc:'equideo',badge:'Equideocultura',
+enunciado:`<p>A nutrição equina é fundamental para o desempenho e a saúde dos animais. Em relação à formulação de dietas para equinos de esporte em treinamento intenso, avalie as afirmações:</p>`,
+assertivas:`<p>I. O fornecimento de feno de boa qualidade como base da dieta (mínimo 1% do peso vivo) é essencial para a saúde do trato gastrointestinal e a prevenção de cólica e úlceras gástricas.</p>
+<p>II. Em equinos de alto desempenho, a principal fonte energética durante o exercício intenso e de curta duração é o glicogênio muscular, enquanto os lipídios são mais importantes no exercício aeróbico de longa duração.</p>
+<p>III. A suplementação com eletrólitos (sódio, potássio, cloro) é especialmente importante em equinos submetidos a exercício em clima quente e úmido, para repor as perdas pelo suor.</p>
+<p>IV. A oferta de grãos de milho pode ser feita ad libitum em equinos, pois o amido do milho é completamente digerido no intestino delgado, sem risco de fermentação cecal.</p>`,
+opcoes:['I e III, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e III estão corretas. O feno como base da dieta previne distúrbios digestivos (I); glicogênio muscular (anaeróbico) e lipídios (aeróbico) são as principais fontes energéticas conforme a intensidade do exercício (II); e a reposição de eletrólitos pelo suor é crítica no calor (III). A afirmação IV está incorreta: o excesso de grãos em equinos pode resultar em sobrecarga de amido para o ceco e cólon, com fermentação excessiva, acidose e risco de cólica.',
+ref:'FRAPE, D. Equine Nutrition and Feeding. 4. ed. Oxford: Wiley-Blackwell, 2010. Cap. 5.'},
+
+// ── SANEAMENTO AMBIENTAL (5 questões) ──
+
+{id:'S01',disc:'saneamento',badge:'Saneamento Ambiental',
+enunciado:`<p>O saneamento básico é um direito humano fundamental e tem impacto direto na saúde animal e humana. Em um município com precárias condições de saneamento, observa-se alta incidência de leptospirose, especialmente no período chuvoso. Sobre as relações entre saneamento e saúde, avalie as afirmações:</p>`,
+assertivas:`<p>I. Os animais sinantrópicos, especialmente roedores, são reservatórios fundamentais da leptospirose em centros urbanos e sua proliferação é favorecida por condições precárias de saneamento.</p>
+<p>II. A leptospirose tem componente epidemiológico de sazonalidade em centros urbanos, com maior incidência em períodos chuvosos, pois as inundações disseminam a urina de animais infectados.</p>
+<p>III. As medidas de controle da leptospirose urbana incluem o controle de roedores, o saneamento ambiental e a vacinação massiva da população humana como principal estratégia.</p>
+<p>IV. A universalização do acesso aos serviços de saneamento básico requer investimentos em políticas públicas e tecnologias sociais que priorizem as populações em vulnerabilidade.</p>`,
+opcoes:['I e II, apenas.','I, II e IV, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e IV estão corretas. Roedores são reservatórios urbanos essenciais e relacionados ao saneamento precário (I); a sazonalidade chuvosa é bem estabelecida (II); e a universalização do saneamento requer políticas públicas inclusivas (IV). A afirmação III está incorreta: a vacinação humana contra leptospirose existe mas NÃO é a principal estratégia — o controle de roedores e o saneamento ambiental são as medidas primárias. Baseada no ENADE 2023, Q02.',
+ref:'BRASIL. Ministério da Saúde. Manual de Leptospirose. 2. ed. Brasília: MS, 2014. | ENADE 2023, Q02 (adaptada).'},
+
+{id:'S02',disc:'saneamento',badge:'Saneamento Ambiental',
+enunciado:`<p>O controle de pragas e vetores em propriedades rurais e urbanas é parte essencial do saneamento ambiental. Sobre o controle de roedores e insetos vetores de doenças de importância veterinária, assinale a opção correta:</p>`,
+opcoes:[
+'A desratização deve ser realizada apenas após a detecção de sinais visíveis de infestação, como roedores mortos ou fezes, sendo desnecessária como medida preventiva.',
+'O controle integrado de pragas combina métodos físicos, químicos e biológicos, com manejo ambiental como base, visando reduzir as populações de vetores abaixo de níveis de dano.',
+'O uso de rodenticidas anticoagulantes de segunda geração (brodifacoum, bromadiolona) não representa risco de intoxicação secundária para animais domésticos que ingerem os roedores envenenados.',
+'A desinsetização química com inseticidas organofosforados é a única medida eficaz no controle de vetores, sendo dispensável o saneamento ambiental como medida complementar.'],
+correta:1,
+justificativa:'O controle integrado de pragas (CIP) é a abordagem moderna e mais eficaz, combinando saneamento ambiental, barreiras físicas, controle biológico e uso criterioso de produtos químicos. Rodenticidas anticoagulantes de segunda geração têm alto potencial de intoxicação secundária em predadores e animais domésticos. A desratização preventiva é sempre mais eficiente que a corretiva.',
+ref:'BRASIL. Ministério da Saúde. Manual de Controle de Roedores. Brasília: MS, 2002.'},
+
+{id:'S03',disc:'saneamento',badge:'Saneamento Ambiental',
+enunciado:`<p>O destino adequado dos resíduos da produção animal é fundamental para a saúde pública e ambiental. Em uma granja de frangos de corte, os resíduos sólidos (cama de aviário) precisam de destinação adequada. Sobre o manejo sustentável de resíduos da avicultura, avalie as afirmações:</p>`,
+assertivas:`<p>I. A compostagem é um processo biotecnológico de decomposição da matéria orgânica em condições aeróbicas controladas, que inativa patógenos pelo calor gerado e produz composto orgânico estabilizado.</p>
+<p>II. A biodigestão anaeróbica decompõe a matéria orgânica na ausência de oxigênio, gerando biogás (CH₄ e CO₂) que pode ser utilizado como fonte de energia renovável.</p>
+<p>III. A cogeração de energia por compostagem é a tecnologia mais utilizada no Brasil para geração de energia elétrica a partir de dejetos avícolas.</p>
+<p>IV. A cama de aviário não tratada pode ser utilizada diretamente como fertilizante nas lavouras, sem necessidade de tratamento prévio, pois não contém patógenos de risco.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:0,
+justificativa:'I e II estão corretas: compostagem (aeróbia) e biodigestão (anaeróbia) são os dois principais processos de tratamento de resíduos avícolas, com características e produtos distintos. A afirmação III está incorreta: a biodigestão anaeróbica, não a compostagem, é a tecnologia de cogeração de energia mais utilizada. A afirmação IV está incorreta: a cama de aviário não tratada pode conter Salmonella, Campylobacter e outros patógenos, sendo necessário tratamento ou higienização antes do uso. Baseada no ENADE 2023, Q15.',
+ref:'CORRÊA, E. K.; MENDES, P. M. Destinação da cama de aviário. In: DAI PRÁ, M. A.; ROLL, V. F. B. (Org.). Cama de aviário. Porto Alegre: Manas/Evangraf, 2012. | ENADE 2023, Q15 (adaptada).'},
+
+{id:'S04',disc:'saneamento',badge:'Saneamento Ambiental',
+enunciado:`<p>A febre maculosa brasileira é uma zoonose de notificação compulsória e elevada letalidade, transmitida por carrapatos do gênero Amblyomma. Em relação à febre maculosa e às medidas de controle e prevenção, avalie as afirmações:</p>`,
+assertivas:`<p>I. A febre maculosa brasileira é causada por Rickettsia rickettsii, uma bactéria gram-negativa intracelular obrigatória, transmitida pela picada do carrapato-estrela (Amblyomma sculptum).</p>
+<p>II. Os dados da literatura demonstram que, entre os animais domésticos, apenas os cães apresentam suscetibilidade à doença, sendo os bovinos e equinos resistentes à infecção.</p>
+<p>III. A reação de imunofluorescência indireta (RIFI) é o método sorológico considerado padrão-ouro para o diagnóstico laboratorial das rickettsioses.</p>
+<p>IV. As medidas de prevenção para humanos incluem o uso de roupas protetoras, repelentes e a inspeção corporal após atividades em áreas de risco.</p>`,
+opcoes:['I e III, apenas.','I, III e IV, apenas.','I, II e III, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, III e IV estão corretas. R. rickettsii é transmitida pelo carrapato-estrela (I); a RIFI é o padrão-ouro diagnóstico (III); e as medidas de proteção individual descritas são corretas (IV). A afirmação II está incorreta: cães, cavalos e outros animais domésticos podem ser infectados; os cavalos são hospedeiros amplificadores importantes em algumas áreas. Baseada no ENADE 2023, Q10.',
+ref:'BRASIL. Ministério da Saúde. Guia de Vigilância em Saúde. 4. ed. Brasília: MS, 2021. | ENADE 2023, Q10 (adaptada).'},
+
+{id:'S05',disc:'saneamento',badge:'Saneamento Ambiental',
+enunciado:`<p>A Política Nacional de Saneamento Básico estabelece que saneamento engloba abastecimento de água, esgotamento sanitário, drenagem de águas pluviais e manejo de resíduos sólidos. Em relação ao impacto do saneamento básico na saúde animal e humana, avalie as assertivas e a relação proposta:</p>
+<p><strong>I.</strong> Em regiões com saneamento precário, a incidência de doenças parasitárias como giardíase, ascaridíase e toxocaríase tende a ser maior, com impacto tanto na saúde humana quanto na saúde animal.</p>
+<p><strong>PORQUE</strong></p>
+<p><strong>II.</strong> A contaminação do solo e da água com fezes de animais e humanos é a principal via de transmissão dessas parasitoses, e o saneamento adequado interrompe essa cadeia de transmissão.</p>`,
+opcoes:[
+'As assertivas I e II são verdadeiras, e a II é uma justificativa correta da I.',
+'As assertivas I e II são verdadeiras, mas a II não é uma justificativa correta da I.',
+'A assertiva I é verdadeira e a II é falsa.',
+'A assertiva I é falsa e a II é verdadeira.'],
+correta:0,
+justificativa:'Ambas as assertivas são verdadeiras e a II justifica corretamente a I. A transmissão fecal-oral e o contato com solo/água contaminados são os mecanismos centrais das parasitoses descritas. O saneamento adequado (água tratada, esgoto coletado, disposição adequada de resíduos) interrompe esses ciclos de transmissão, reduzindo a incidência tanto em humanos quanto em animais.',
+ref:'NEVES, D. P. Parasitologia Humana. 13. ed. São Paulo: Atheneu, 2016. Cap. 1.'},
+
+// ── ASPECTOS ÉTICOS E LEGAIS DA MEDICINA VETERINÁRIA (5 questões) ──
+
+{id:'ET01',disc:'etica',badge:'Aspectos Éticos e Legais da MV',
+enunciado:`<p>O Código de Ética do Médico Veterinário (Resolução CFMV n.º 1.138/2016) estabelece deveres e obrigações do profissional. Uma médica veterinária contratada para prestar serviços em uma granja de suínos com alta taxa de mortalidade constata condições inadequadas de alojamento, desnutrição e descarte ilegal de cadáveres a céu aberto. O proprietário ameaça denunciá-la ao CRMV caso ela comunique às autoridades competentes, alegando quebra de sigilo profissional. Avalie as assertivas:</p>
+<p><strong>I.</strong> O proprietário agiu corretamente ao ameaçar a médica veterinária, pois revelar informações de um atendimento configura quebra de sigilo profissional, sujeita a processo ético.</p>
+<p><strong>PORQUE</strong></p>
+<p><strong>II.</strong> O Código de Ética estabelece que o médico veterinário não pode revelar fatos que sejam prejudiciais a outrem quando conhecidos em seus atendimentos.</p>`,
+opcoes:[
+'As assertivas I e II são verdadeiras, e a II é uma justificativa correta da I.',
+'As assertivas I e II são verdadeiras, mas a II não é uma justificativa correta da I.',
+'A assertiva I é verdadeira e a II é falsa.',
+'A assertiva I é falsa e a II é falsa.'],
+correta:3,
+justificativa:'Ambas as assertivas são falsas. O Código de Ética do MV prevê EXCEÇÕES ao sigilo profissional: quando há risco à saúde pública, ao meio ambiente ou à saúde animal, o profissional tem o DEVER de comunicar às autoridades competentes — não se configura infração ética. Assim, a médica veterinária tinha não só o direito, mas a obrigação de denunciar as irregularidades. Questão baseada no ENADE 2023, Q35.',
+ref:'CFMV. Resolução n.º 1.138/2016 — Código de Ética do Médico Veterinário. Brasília: CFMV, 2016. | ENADE 2023, Q35 (adaptada).'},
+
+{id:'ET02',disc:'etica',badge:'Aspectos Éticos e Legais da MV',
+enunciado:`<p>O princípio dos 3Rs (Substituição, Redução e Refinamento) norteia o uso ético de animais em pesquisa científica. Sobre a aplicação do princípio dos 3Rs, avalie as afirmações:</p>`,
+assertivas:`<p>I. A utilização de sistemas físico-químicos ou modelos computacionais que simulam funções biológicas está diretamente relacionada ao princípio da Substituição (Replacement).</p>
+<p>II. O planejamento experimental que visa compartilhar animais entre diferentes estudos, obtendo o máximo de informação com o menor número de animais, diz respeito ao princípio da Redução (Reduction).</p>
+<p>III. O treinamento prévio dos pesquisadores para execução das técnicas experimentais, reduzindo o sofrimento e o estresse dos animais, enquadra-se no princípio do Refinamento (Refinement).</p>
+<p>IV. A utilização de anestesia e analgesia adequadas em procedimentos dolorosos faz parte do princípio do Refinamento, visando minimizar o sofrimento animal.</p>`,
+opcoes:['I e II, apenas.','I, II e III, apenas.','II e IV, apenas.','I, II, III e IV.'],
+correta:3,
+justificativa:'Todas as afirmações estão corretas. Substituição: uso de modelos alternativos (I); Redução: otimização do número de animais usados (II); Refinamento: melhoria dos procedimentos para minimizar sofrimento, incluindo treinamento de pesquisadores (III) e analgesia/anestesia adequadas (IV). Questão baseada no ENADE 2019, Q27.',
+ref:'RUSSELL, W. M. S.; BURCH, R. L. The Principles of Humane Experimental Technique. London: Methuen, 1959. | ENADE 2019, Q27 (adaptada).'},
+
+{id:'ET03',disc:'etica',badge:'Aspectos Éticos e Legais da MV',
+enunciado:`<p>A Medicina Veterinária Legal envolve a aplicação do conhecimento técnico-científico veterinário em questões judiciais. Sobre a atuação do médico veterinário em perícias e laudos, assinale a opção correta:</p>`,
+opcoes:[
+'O laudo técnico veterinário é documento de natureza subjetiva, podendo incluir opiniões pessoais do profissional sem necessidade de fundamentação técnica.',
+'O médico veterinário perito deve realizar o exame do corpo de delito em animais e emitir laudo com análise minuciosa de lesões mecânicas (perfurantes, cortantes, contundentes) para auxiliar investigações criminais.',
+'Em casos de suspeita de morte por projétil de arma de fogo, o exame histopatológico é o método diagnóstico de eleição para confirmação, sendo a avaliação macroscópica dispensável.',
+'O atestado de óbito de animais pode ser emitido sem exame físico do animal, com base apenas no relato do tutor.'],
+correta:1,
+justificativa:'O médico veterinário tem competência legal para realizar perícias em animais, incluindo exame do corpo de delito e identificação de lesões mecânicas (perfurantes, cortantes, contundentes, contusas etc.), gerando laudos que auxiliam processos judiciais. O laudo deve ser objetivo e fundamentado tecnicamente. Em mortes por projétil de arma de fogo, o exame macroscópico é fundamental. Questão baseada no ENADE 2023, Q12.',
+ref:'CFMV. Resolução n.º 1.138/2016. Brasília: CFMV, 2016. | ENADE 2023, Q12 (adaptada).'},
+
+{id:'ET04',disc:'etica',badge:'Aspectos Éticos e Legais da MV',
+enunciado:`<p>A Terapia Assistida por Animais (TAA) é uma modalidade de intervenção em que o médico veterinário tem papel fundamental. Sobre a atuação do médico veterinário em programas de TAA, avalie as afirmações:</p>`,
+assertivas:`<p>I. O médico veterinário deverá incentivar a relação homem-animal de modo que ela tenha caráter de exclusividade, dependência e posse, para maximizar o vínculo terapêutico.</p>
+<p>II. O médico veterinário deverá atuar em conjunto com os demais profissionais da saúde para criar programas de TAA com caráter multiprofissional.</p>
+<p>III. O médico veterinário deverá avaliar o bem-estar e o nível de estresse do animal utilizado, podendo aumentar ou diminuir a periodicidade de utilização conforme necessário.</p>
+<p>IV. O médico veterinário deverá realizar regularmente exames nos animais utilizados em programas de TAA, incluindo avaliação dos níveis de cortisol como indicador de estresse.</p>`,
+opcoes:['II e III, apenas.','I, II e III, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'II, III e IV estão corretas: atuação multiprofissional (II), monitoramento do bem-estar e estresse do animal (III) e exames regulares incluindo cortisol (IV) são condutas adequadas. A afirmação I está incorreta: a relação TAA não deve ter caráter de exclusividade, dependência ou posse — deve ser saudável e equilibrada, evitando criar vínculos prejudiciais ao paciente. Questão baseada no ENADE 2019, Q10.',
+ref:'GARCIA, M. P.; BOTOMÉ, S. P. Da domesticação à terapia: o uso de animais para fins terapêuticos. Interação em Psicologia, v. 12, n. 1, 2008. | ENADE 2019, Q10 (adaptada).'},
+
+{id:'ET05',disc:'etica',badge:'Aspectos Éticos e Legais da MV',
+enunciado:`<p>O conceito de Saúde Única (One Health) reconhece a interdependência entre a saúde humana, animal e ambiental. Uma médica veterinária foi nomeada secretária municipal de saúde durante a pandemia de Covid-19. Sobre a atuação do médico veterinário no contexto da Saúde Única, avalie as afirmações:</p>`,
+assertivas:`<p>I. O conhecimento de virologia e epidemiologia de doenças infecciosas torna o médico veterinário apto a implementar e avaliar planos de controle de doenças que acometem seres humanos.</p>
+<p>II. O médico veterinário, em regra, não atua fora do contexto da saúde animal, sendo sua inserção na saúde humana restrita a situações excepcionais de escassez de outros profissionais.</p>
+<p>III. A possibilidade de o médico veterinário exercer cargo de gestão em saúde pública é prevista legalmente, e a composição de equipes multidisciplinares favorece a troca de conhecimentos.</p>
+<p>IV. A insegurança da população em relação à profissional pode ter origem na percepção equivocada de que o médico veterinário atua exclusivamente em clínicas e cirurgias de animais.</p>`,
+opcoes:['I e III, apenas.','I, II e III, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I, III e IV estão corretas. O médico veterinário tem formação em virologia e epidemiologia aplicáveis à saúde pública (I); o exercício de cargo de gestão é legalmente previsto (III); e a percepção pública limitada sobre a profissão é um fator real (IV). A afirmação II está incorreta: o médico veterinário tem atuação reconhecida e legítima na saúde pública, vigilância epidemiológica e controle de zoonoses — não é uma atuação excepcional ou emergencial. Baseada no ENADE 2023, Q18.',
+ref:'CFMV. Saúde Única — Folder Informativo. Brasília: CFMV, 2020. | ENADE 2023, Q18 (adaptada).'},
+
+// ── SAÚDE, PESSOAS E SOCIEDADE (4 questões) ──
+
+{id:'SP01',disc:'saude',badge:'Saúde, Pessoas e Sociedade',
+enunciado:`<p>O saneamento básico é considerado um direito humano fundamental. No Brasil, o processo de urbanização rápida e desigual agravou injustiças sociais e limitou o acesso ao saneamento em populações vulneráveis. Sobre o saneamento básico no Brasil e sua relação com a saúde, avalie as afirmações:</p>`,
+assertivas:`<p>I. A grave desigualdade social evidenciada pela segregação nos espaços urbanos é uma das principais barreiras para a universalização do acesso ao saneamento básico.</p>
+<p>II. O serviço de abastecimento de água no Brasil situa-se no mesmo patamar de infraestrutura que o sistema de coleta e tratamento de esgoto, não havendo discrepâncias entre os dois serviços.</p>
+<p>III. A universalização do acesso ao saneamento requer investimentos em políticas públicas e tecnologias que priorizem as populações em situação de vulnerabilidade.</p>
+<p>IV. O aumento da incidência de doenças transmitidas pela água resulta tanto da inadequação dos serviços de saneamento quanto das condições precárias de moradia das populações vulneráveis.</p>`,
+opcoes:['I e III, apenas.','I, II e III, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:2,
+justificativa:'I, III e IV estão corretas. A desigualdade social é barreira real ao saneamento universal (I); a universalização requer políticas públicas inclusivas (III); e as doenças de veiculação hídrica resultam de múltiplos fatores (IV). A afirmação II está incorreta: o Brasil tem disparidade histórica entre abastecimento de água (maior cobertura) e coleta/tratamento de esgoto (muito inferior) — não estão no mesmo patamar. Baseada no ENADE 2023, Q02.',
+ref:'BRASIL. Lei n.º 11.445/2007 — Política Nacional de Saneamento Básico. | ENADE 2023, Q02 (adaptada).'},
+
+{id:'SP02',disc:'saude',badge:'Saúde, Pessoas e Sociedade',
+enunciado:`<p>A queda da cobertura vacinal infantil no Brasil é uma preocupação de saúde pública. Entre 2017 e 2021, a taxa de vacinação caiu de 93,1% para 71,49% em crianças menores de um ano. Sobre a situação vacinal e seus impactos, assinale a opção correta:</p>`,
+opcoes:[
+'O aumento da cobertura vacinal contra a febre amarela em 2021, em comparação a 2017, revela o sucesso das campanhas de conscientização da população.',
+'A baixa cobertura vacinal de crianças menores de um ano é um dos principais indicadores de baixo desempenho das políticas públicas de atenção primária em saúde.',
+'A pandemia de Covid-19 ampliou a conscientização sobre vacinação e contribuiu para o aumento da cobertura vacinal contra outras doenças infantis conforme indicado nos dados.',
+'O percentual de vacinação com a poliomielite manteve-se constante e acima da meta durante todo o período de 2017 a 2021.'],
+correta:1,
+justificativa:'A queda na cobertura vacinal é um indicador de falha na atenção primária à saúde (vigilância, acesso, comunicação em saúde). Os dados mostram que o percentual de vacinação contra a poliomielite e outras doenças caiu abaixo da meta. A pandemia de Covid-19 na verdade contribuiu para a REDUÇÃO da cobertura vacinal por outras doenças, não para o aumento. Baseada no ENADE 2023, Q03.',
+ref:'UNICEF/OMS. Relatório de Cobertura Vacinal no Brasil, 2021. | ENADE 2023, Q03 (adaptada).'},
+
+{id:'SP03',disc:'saude',badge:'Saúde, Pessoas e Sociedade',
+enunciado:`<p>A Síndrome de Burnout foi reconhecida pela OMS como síndrome ocupacional e incluída na CID-11. Sobre o burnout e sua relação com as condições de trabalho em profissionais da área de saúde (incluindo médicos veterinários), avalie as afirmações:</p>`,
+assertivas:`<p>I. Os programas de formação focados na obstinação e na resistência ao erro têm sido eficazes na redução da vulnerabilidade à síndrome de burnout em profissionais da saúde.</p>
+<p>II. A compreensão dos sintomas de forma isolada do contexto sociocultural dificulta o estabelecimento do nexo causal entre trabalho e adoecimento.</p>
+<p>III. As relações de trabalho onde predominam o sentido de realização profissional tendem a reforçar elos de coesão e reconhecimento social favoráveis à saúde psíquica.</p>
+<p>IV. A prevalência do protocolo clínico pautado exclusivamente no tratamento medicamentoso é a condição determinante para a superação do burnout como problema de saúde pública.</p>`,
+opcoes:['II e III, apenas.','I, II e III, apenas.','I, III e IV, apenas.','I, II, III e IV.'],
+correta:0,
+justificativa:'II e III estão corretas: a análise contextual é necessária para estabelecer nexo causal com o trabalho (II); e ambientes com sentido de realização profissional protegem a saúde psíquica (III). A afirmação I está incorreta: programas que reforçam obstinação e intolerância ao erro tendem a AUMENTAR o risco de burnout, não reduzir. A afirmação IV está incorreta: o tratamento do burnout é multidimensional, envolvendo mudanças organizacionais, psicoterapia e não apenas medicação. Baseada no ENADE 2019, Q08.',
+ref:'OMS. CID-11: Classificação Internacional de Doenças. Genebra: OMS, 2019. | ENADE 2019, Q08 (adaptada).'},
+
+{id:'SP04',disc:'saude',badge:'Saúde, Pessoas e Sociedade',
+enunciado:`<p>A segurança alimentar e nutricional é um direito humano relacionado diretamente à produção animal e à saúde pública. Sobre o conceito de segurança alimentar e nutricional e sua relação com a medicina veterinária, avalie as afirmações:</p>`,
+assertivas:`<p>I. O conceito de segurança alimentar e nutricional inclui não apenas a disponibilidade de alimentos, mas também o acesso, a utilização biológica e a estabilidade do suprimento ao longo do tempo.</p>
+<p>II. O médico veterinário contribui para a segurança alimentar por meio da inspeção de produtos de origem animal, da sanidade dos rebanhos e do controle de zoonoses transmitidas pelos alimentos.</p>
+<p>III. A escassez de alimentos no mundo decorre exclusivamente da baixa produtividade agrícola e pecuária, não havendo influência de fatores socioeconômicos, políticos ou distributivos.</p>
+<p>IV. A produção sustentável de alimentos de origem animal, com respeito ao bem-estar animal e ao meio ambiente, é parte integrante do conceito ampliado de segurança alimentar e nutricional.</p>`,
+opcoes:['I e II, apenas.','I, II e IV, apenas.','II, III e IV, apenas.','I, II, III e IV.'],
+correta:1,
+justificativa:'I, II e IV estão corretas. O conceito de segurança alimentar é multidimensional (I); o médico veterinário é ator central na segurança dos alimentos (II); e a sustentabilidade da produção é parte do conceito ampliado (IV). A afirmação III está incorreta: a insegurança alimentar tem causas complexas e multidimensionais — conflitos, desigualdade de distribuição, pobreza e fatores políticos são tão ou mais determinantes do que a produtividade bruta. Baseada no ENADE 2019, Q03.',
+ref:'FAO. The State of Food Security and Nutrition in the World. Rome: FAO, 2022. | ENADE 2019, Q03 (adaptada).'}
+
+]; // fim QUESTOES
+
+// ════════════════════════════════════════════
+//  ESTADO DO APP
+// ════════════════════════════════════════════
+let ordemQuestoes = [];
+let indiceCurrent = 0;
+let respostas = {};
+let shuffleAtivo = false;
+
+function toggleShuffle(){
+  shuffleAtivo = !shuffleAtivo;
+  const icon = document.getElementById('shuffle-icon');
+  const text = document.getElementById('shuffle-text');
+  const status = document.getElementById('shuffle-status');
+  if(shuffleAtivo){
+    icon.textContent='✓';
+    text.textContent='Embaralhado';
+    status.textContent='As questões serão apresentadas em ordem aleatória';
+  } else {
+    icon.textContent='⇄';
+    text.textContent='Embaralhar questões';
+    status.textContent='';
+  }
+}
+
+function iniciarSimulado(){
+  ordemQuestoes = [...Array(QUESTOES.length).keys()];
+  if(shuffleAtivo){
+    for(let i=ordemQuestoes.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [ordemQuestoes[i],ordemQuestoes[j]]=[ordemQuestoes[j],ordemQuestoes[i]];
+    }
+  }
+  indiceCurrent=0;
+  respostas={};
+  document.getElementById('tela-inicio').style.display='none';
+  document.getElementById('tela-simulado').style.display='block';
+  document.getElementById('total-qs').textContent=QUESTOES.length;
+  renderQuestao();
+}
+
+function renderQuestao(){
+  const total = ordemQuestoes.length;
+  const q = QUESTOES[ordemQuestoes[indiceCurrent]];
+  const pct = Math.round(((indiceCurrent)/total)*100);
+
+  document.getElementById('contador').textContent=`Questão ${indiceCurrent+1} de ${total}`;
+  document.getElementById('barra-progresso').style.width=`${Math.max(pct,1)}%`;
+
+  const isEnade = q.ref && q.ref.includes('ENADE');
+  const discClass = isEnade ? 'disc-enade-tag' : `disc-${q.disc}`;
+  const badgeClass = isEnade ? 'badge-enade' : `badge-${q.disc}`;
+  const enadeTag = isEnade ? `<span class="enade-origin">${extrairAnoenade(q.ref)}</span>` : '';
+
+  const assertivasHtml = q.assertivas
+    ? `<div class="assertivas">${q.assertivas}</div>` : '';
+
+  const opcoesHtml = q.opcoes.map((op,i)=>`
+    <button class="opt" data-idx="${i}" onclick="responder(${i})">
+      <span class="opt-letter">${String.fromCharCode(65+i)}</span>
+      <span>${op}</span>
+    </button>`).join('');
+
+  const html = `
+    <div class="q-card ${discClass}">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-num">Questão ${indiceCurrent+1}</span>
+          <span class="disc-badge ${badgeClass}">${q.badge}</span>
+        </div>
+        ${enadeTag}
+      </div>
+      <div class="q-body">
+        <div class="q-enunciado">${q.enunciado}</div>
+        ${assertivasHtml}
+        <div class="opcoes" id="opcoes-container">${opcoesHtml}</div>
+      </div>
+      <div class="justificativa" id="justificativa-box">
+        <div class="just-label">Justificativa da resposta</div>
+        ${q.justificativa}
+      </div>
+      <div class="referencia" id="ref-box">
+        <em>Ref.:</em> ${q.ref}
+      </div>
+      <div class="nav-area" id="nav-area">
+        ${indiceCurrent < total-1
+          ? `<button class="btn-proxima" onclick="proxima()">Próxima questão →</button>`
+          : `<button class="btn-finalizar" onclick="finalizar()">Ver resultado</button>`}
+      </div>
+    </div>`;
+
+  document.getElementById('area-questao').innerHTML = html;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function extrairAnoenade(ref){
+  const m = ref.match(/ENADE (\d{4})/);
+  return m ? `ENADE ${m[1]}` : 'ENADE';
+}
+
+function responder(idxSelecionado){
+  const qIdx = ordemQuestoes[indiceCurrent];
+  const q = QUESTOES[qIdx];
+  if(respostas[qIdx] !== undefined) return;
+
+  respostas[qIdx] = idxSelecionado;
+
+  const bts = document.querySelectorAll('.opt');
+  bts.forEach((bt, i) => {
+    bt.disabled = true;
+    if(i === q.correta) bt.classList.add('correta');
+    else if(i === idxSelecionado) bt.classList.add('errada');
+  });
+
+  document.getElementById('justificativa-box').classList.add('visivel');
+  document.getElementById('ref-box').classList.add('visivel');
+  document.getElementById('nav-area').classList.add('visivel');
+}
+
+function proxima(){
+  indiceCurrent++;
+  renderQuestao();
+}
+
+function finalizar(){
+  document.getElementById('tela-simulado').style.display='none';
+  document.getElementById('tela-resultado').style.display='block';
+
+  let totalCertas = 0;
+  const discStats = {};
+
+  QUESTOES.forEach((q,i) => {
+    const d = q.disc;
+    if(!discStats[d]) discStats[d]={certas:0,total:0,nome:q.badge};
+    discStats[d].total++;
+    if(respostas[i]===q.correta){
+      totalCertas++;
+      discStats[d].certas++;
+    }
+  });
+
+  const pctGeral = Math.round((totalCertas/QUESTOES.length)*100);
+  document.getElementById('res-pct').textContent=`${pctGeral}%`;
+  document.getElementById('res-desc').textContent=`${totalCertas} de ${QUESTOES.length} questões corretas`;
+
+  const cores = {
+    fisiologia:['#B5860D','#FDF6E3'],
+    patologia:['#8B2020','#FDF0F0'],
+    nutricao:['#3A5C2E','#EEF5E8'],
+    genetica:['#6B4E8C','#F0EBF8'],
+    equideo:['#7A4A28','#FAF0E8'],
+    saneamento:['#2E5A7A','#EAF2FA'],
+    etica:['#2C2C2A','#F2F1EF'],
+    saude:['#9B3A65','#FAE8F2'],
+  };
+
+  const container = document.getElementById('disc-results');
+  container.innerHTML = Object.entries(discStats).map(([key,v])=>{
+    const pct = Math.round((v.certas/v.total)*100);
+    const [cor,bg] = cores[key]||['#5C3D2E','#F8F0EC'];
+    return `
+      <div class="dr-item" style="background:${bg}">
+        <div class="dr-header">
+          <div class="dr-name" style="color:${cor}">${v.nome}</div>
+          <div class="dr-pct">${pct}%</div>
+        </div>
+        <div class="dr-bar">
+          <div class="dr-fill" style="width:${pct}%;background:${cor}"></div>
+        </div>
+        <div class="dr-detail">${v.certas} de ${v.total} corretas</div>
+      </div>`;
+  }).join('');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function reiniciar(){
+  document.getElementById('tela-resultado').style.display='none';
+  document.getElementById('tela-inicio').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
